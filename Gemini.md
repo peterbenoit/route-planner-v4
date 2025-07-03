@@ -40,6 +40,15 @@ This is version 4 of my route planner app.
 - Do not hard-code API keys or sensitive values.
 - Use `.env` variables (e.g. `VITE_API_BASE`) for API endpoints and config.
 
+## Security Requirements
+
+- Do not expose sensitive API keys to the frontend
+- All API calls that require authentication must be proxied through backend
+  endpoints
+- Use environment variables for all keys and secrets
+- Avoid client-side integrations with Google Maps JavaScript API unless
+  explicitly allowed
+
 ## Deployment
 
 - App will be deployed to Vercel using serverless functions for API routes.

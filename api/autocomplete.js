@@ -5,6 +5,7 @@ export default async function handler(req, res) {
 		search
 	)}&key=${apiKey}`;
 
+	console.log(`Fetching autocomplete data from: ${url}`);
 	try {
 		const response = await fetch(url);
 		const data = await response.json();

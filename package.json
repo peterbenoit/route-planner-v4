@@ -5,7 +5,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "vercel-dev": "vercel dev"
+    "vercel-dev": "vercel dev",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@unhead/vue": "^1.0.0",
@@ -28,6 +29,7 @@
     "tailwindcss": "^3.4.17",
     "vercel": "^32.7.2",
     "vite": "^5.4.19",
-    "vitest": "^0.34.6"
+    "vitest": "^0.34.6",
+    "husky": "^8.0.0"
   }
 }

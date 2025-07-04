@@ -12,28 +12,61 @@
 			<!-- Search Input -->
 			<div class="relative mb-4">
 				<div class="relative">
-					<input v-model="searchQuery" @input="getAutocompletePredictions" type="text"
+					<input
+						v-model="searchQuery"
+						@input="getAutocompletePredictions"
+						type="text"
 						placeholder="Search locations"
-						class="w-full bg-[#f2f2f7] py-3 px-9 rounded-lg text-base outline-none text-[#1c1c1e] placeholder-[#8e8e93] border-0" />
-					<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#8e8e93]" fill="none"
-							viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+						class="w-full bg-[#f2f2f7] py-3 px-9 rounded-lg text-base outline-none text-[#1c1c1e] placeholder-[#8e8e93] border-0"
+					/>
+					<div
+						class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="h-5 w-5 text-[#8e8e93]"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+							/>
 						</svg>
 					</div>
 				</div>
-				<ul v-if="predictions.length"
-					class="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-md overflow-hidden border border-[#e5e5ea]">
-					<li v-for="prediction in predictions" :key="prediction.place_id"
+				<ul
+					v-if="predictions.length"
+					class="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-md overflow-hidden border border-[#e5e5ea]"
+				>
+					<li
+						v-for="prediction in predictions"
+						:key="prediction.place_id"
 						@click="selectPlace(prediction.place_id)"
-						class="px-4 py-3 cursor-pointer hover:bg-[#f2f2f7] flex items-center border-b border-[#e5e5ea] last:border-0">
-						<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#007AFF] mr-2 flex-shrink-0"
-							fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+						class="px-4 py-3 cursor-pointer hover:bg-[#f2f2f7] flex items-center border-b border-[#e5e5ea] last:border-0"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="h-4 w-4 text-[#007AFF] mr-2 flex-shrink-0"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+							/>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+							/>
 						</svg>
 						<span class="text-[#1c1c1e] text-sm">{{ prediction.description }}</span>
 					</li>
@@ -46,10 +79,14 @@
 					<h2 class="text-lg font-medium text-[#1c1c1e]">Your Route</h2>
 				</div>
 				<ul class="space-y-2">
-					<li v-for="(stop, index) in stops" :key="index"
-						class="flex items-center py-2 border-b border-[#e5e5ea] last:border-0">
+					<li
+						v-for="(stop, index) in stops"
+						:key="index"
+						class="flex items-center py-2 border-b border-[#e5e5ea] last:border-0"
+					>
 						<div
-							class="h-6 w-6 rounded-full bg-[#007AFF] text-white flex items-center justify-center text-xs font-medium mr-3">
+							class="h-6 w-6 rounded-full bg-[#007AFF] text-white flex items-center justify-center text-xs font-medium mr-3"
+						>
 							{{ index + 1 }}
 						</div>
 						<span class="text-[#1c1c1e] text-sm">{{ stop.name }}</span>
@@ -59,11 +96,19 @@
 
 			<!-- Map Controls -->
 			<div class="rounded-lg overflow-hidden mb-4">
-				<div class="flex justify-between bg-white border border-[#e5e5ea] rounded-lg overflow-hidden">
+				<div
+					class="flex justify-between bg-white border border-[#e5e5ea] rounded-lg overflow-hidden"
+				>
 					<button
-						class="px-4 py-2 text-[#007AFF] font-medium text-sm bg-white flex-1 text-center">Map</button>
+						class="px-4 py-2 text-[#007AFF] font-medium text-sm bg-white flex-1 text-center"
+					>
+						Map
+					</button>
 					<button
-						class="px-4 py-2 text-[#8e8e93] font-medium text-sm bg-[#f2f2f7] flex-1 text-center">Satellite</button>
+						class="px-4 py-2 text-[#8e8e93] font-medium text-sm bg-[#f2f2f7] flex-1 text-center"
+					>
+						Satellite
+					</button>
 				</div>
 			</div>
 

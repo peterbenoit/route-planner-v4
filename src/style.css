@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background-color: #ffffff;
+	color: #1c1c1e;
+}
+
+/* iOS-style focus state */
+input:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+/* iOS-style tap state */
+button:active,
+li:active {
+	opacity: 0.7;
+	transition: opacity 0.15s ease;
+}
+
+/* Remove focus outlines for iOS style */
+* {
+	outline: none !important;
+}
+
+/* Custom scrollbar for iOS feel */
+::-webkit-scrollbar {
+	width: 0px;
+	background: transparent;
+}
+
+/* Map controls iOS style */
+.map-control {
+	user-select: none;
+}

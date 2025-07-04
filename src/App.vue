@@ -2,19 +2,33 @@
 	<div class="w-full max-w-none p-12 text-4xl space-y-12">
 		<h1 class="text-6xl font-extrabold text-center mb-12">Route Planner</h1>
 		<div class="relative mb-4">
-			<input v-model="searchQuery" @input="getAutocompletePredictions" type="text" placeholder="Enter a location"
-				class="w-full px-4 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-3xl py-4 px-6" />
-			<ul v-if="predictions.length" class="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg">
-				<li v-for="prediction in predictions" :key="prediction.place_id"
+			<input
+				v-model="searchQuery"
+				@input="getAutocompletePredictions"
+				type="text"
+				placeholder="Enter a location"
+				class="w-full px-4 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-3xl py-4 px-6"
+			/>
+			<ul
+				v-if="predictions.length"
+				class="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg"
+			>
+				<li
+					v-for="prediction in predictions"
+					:key="prediction.place_id"
 					@click="selectPlace(prediction.place_id)"
-					class="px-4 py-2 cursor-pointer hover:bg-gray-100 text-2xl py-4">
+					class="px-4 py-2 cursor-pointer hover:bg-gray-100 text-2xl py-4"
+				>
 					{{ prediction.description }}
 				</li>
 			</ul>
 		</div>
 		<ul v-if="stops.length" class="space-y-2">
-			<li v-for="(stop, index) in stops" :key="index"
-				class="p-3 bg-white border rounded-md shadow-sm flex justify-between items-center">
+			<li
+				v-for="(stop, index) in stops"
+				:key="index"
+				class="p-3 bg-white border rounded-md shadow-sm flex justify-between items-center"
+			>
 				<span class="text-2xl">{{ stop.name }}</span>
 			</li>
 		</ul>

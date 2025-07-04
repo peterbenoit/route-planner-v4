@@ -1,130 +1,57 @@
 <template>
-	<div class="min-h-screen bg-white">
-		<div class="max-w-lg mx-auto pt-8 px-4 pb-0">
-			<!-- Header -->
-			<header class="mb-6">
-				<h1 class="text-3xl font-semibold text-center text-[#1c1c1e]">
-					<span class="text-[#007AFF]">Route</span>Planner
-				</h1>
-				<p class="text-center text-[#8e8e93] text-base mt-1">Plan your journey with ease</p>
-			</header>
+	<div class="min-h-screen bg-white w-full">
+		<div class="w-full pb-0">
+			<!-- Map -->
+			<div class="w-full">
+				<div class="w-full h-[300px]" ref="mapContainer"></div>
+			</div>
 
 			<!-- Search Input -->
-			<div class="relative mb-4">
+			<div class="relative my-3 px-3">
 				<div class="relative">
-					<input
-						v-model="searchQuery"
-						@input="getAutocompletePredictions"
-						type="text"
+					<input v-model="searchQuery" @input="getAutocompletePredictions" type="text"
 						placeholder="Search locations"
-						class="w-full bg-[#f2f2f7] py-3 px-9 rounded-lg text-base outline-none text-[#1c1c1e] placeholder-[#8e8e93] border-0"
-					/>
-					<div
-						class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="h-5 w-5 text-[#8e8e93]"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-							/>
+						class="w-full bg-[#f2f2f7] py-3 px-9 rounded-lg text-base outline-none text-black border-0" />
+					<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none"
+							viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
 						</svg>
 					</div>
 				</div>
-				<ul
-					v-if="predictions.length"
-					class="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-md overflow-hidden border border-[#e5e5ea]"
-				>
-					<li
-						v-for="prediction in predictions"
-						:key="prediction.place_id"
+				<ul v-if="predictions.length"
+					class="absolute z-10 left-0 right-0 mt-1 bg-white rounded-lg shadow-lg overflow-hidden mx-3">
+					<li v-for="prediction in predictions" :key="prediction.place_id"
 						@click="selectPlace(prediction.place_id)"
-						class="px-4 py-3 cursor-pointer hover:bg-[#f2f2f7] flex items-center border-b border-[#e5e5ea] last:border-0"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="h-4 w-4 text-[#007AFF] mr-2 flex-shrink-0"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-							/>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-							/>
+						class="px-4 py-3 cursor-pointer hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-0">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 mr-3 flex-shrink-0"
+							fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
 						</svg>
-						<span class="text-[#1c1c1e] text-sm">{{ prediction.description }}</span>
+						<span class="text-gray-800 truncate">{{ prediction.description }}</span>
 					</li>
 				</ul>
 			</div>
 
 			<!-- Stops List -->
-			<div v-if="stops.length" class="mb-4 border-b border-[#e5e5ea] pb-4">
+			<div v-if="stops.length" class="mb-4 px-3">
 				<div class="flex items-center justify-between mb-2">
-					<h2 class="text-lg font-medium text-[#1c1c1e]">Your Route</h2>
+					<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
 				</div>
 				<ul class="space-y-2">
-					<li
-						v-for="(stop, index) in stops"
-						:key="index"
-						class="flex items-center py-2 border-b border-[#e5e5ea] last:border-0"
-					>
+					<li v-for="(stop, index) in stops" :key="index"
+						class="flex items-center py-2 border-b border-gray-200 last:border-0">
 						<div
-							class="h-6 w-6 rounded-full bg-[#007AFF] text-white flex items-center justify-center text-xs font-medium mr-3"
-						>
+							class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3">
 							{{ index + 1 }}
 						</div>
-						<span class="text-[#1c1c1e] text-sm">{{ stop.name }}</span>
+						<span class="text-gray-800 text-sm">{{ stop.name }}</span>
 					</li>
 				</ul>
-			</div>
-
-			<!-- Map Controls -->
-			<div class="rounded-lg overflow-hidden mb-4">
-				<div
-					class="flex justify-between bg-white border border-[#e5e5ea] rounded-lg overflow-hidden"
-				>
-					<button
-						class="px-4 py-2 text-[#007AFF] font-medium text-sm bg-white flex-1 text-center"
-					>
-						Map
-					</button>
-					<button
-						class="px-4 py-2 text-[#8e8e93] font-medium text-sm bg-[#f2f2f7] flex-1 text-center"
-					>
-						Satellite
-					</button>
-				</div>
-			</div>
-
-			<!-- Map -->
-			<div class="rounded-lg overflow-hidden shadow-sm border border-[#e5e5ea]">
-				<div class="w-full h-[450px]" ref="mapContainer"></div>
-			</div>
-
-			<!-- Map Attribution -->
-			<div class="flex justify-between items-center text-xs text-[#8e8e93] mt-1 px-1">
-				<div class="flex items-center">
-					<span>Map Data</span>
-					<span class="mx-1">·</span>
-					<span>Terms</span>
-				</div>
-				<span>Report a map error</span>
 			</div>
 		</div>
 	</div>

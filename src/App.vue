@@ -186,6 +186,54 @@ const removeStop = index => {
 	stops.value.splice(index, 1);
 };
 
+const updateMapMarkers = newStops => {
+	if (!map.value) return;
+
+	// Clear existing markers
+	markers.value.forEach(marker => marker.setMap(null));
+	markers.value = [];
+
+	if (newStops.length === 0) {
+		// Reset map view if no stops
+		map.value.setCenter({ lat: 39.8283, lng: -98.5795 });
+		map.value.setZoom(3);
+		return;
+	}
+
+	const bounds = new google.maps.LatLngBounds();
+
+	newStops.forEach((stop, index) => {
+		const marker = new google.maps.Marker({
+			position: stop.location,
+			map: map.value,
+			title: stop.name,
+			icon: {
+				url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg width="32" height="32" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none">
+          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#dd4b3e"/>
+          <circle cx="24" cy="18" r="14" fill="#FFFFFF"/>
+          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#dd4b3e" text-anchor="middle">${
+				index + 1
+			}</text>
+        </g>
+      </svg>`)}`,
+				scaledSize: new google.maps.Size(32, 32),
+				anchor: new google.maps.Point(16, 32),
+			},
+		});
+		markers.value.push(marker);
+		bounds.extend(marker.getPosition());
+	});
+
+	if (newStops.length > 1) {
+		map.value.fitBounds(bounds);
+	} else {
+		map.value.setCenter(newStops[0].location);
+		map.value.setZoom(12);
+	}
+};
+
 const getAutocompletePredictions = () => {
 	clearTimeout(debounceTimer);
 	if (searchQuery.value.length < 3) {
@@ -233,6 +281,7 @@ const initMap = () => {
 			zoom: 3,
 			disableDefaultUI: true,
 		});
+		updateMapMarkers(stops.value);
 	}
 };
 
@@ -265,51 +314,7 @@ watch(
 	stops,
 	newStops => {
 		localStorage.setItem('savedStops', JSON.stringify(newStops));
-		if (!map.value) return;
-
-		// Clear existing markers
-		markers.value.forEach(marker => marker.setMap(null));
-		markers.value = [];
-
-		if (newStops.length === 0) {
-			// Reset map view if no stops
-			map.value.setCenter({ lat: 39.8283, lng: -98.5795 });
-			map.value.setZoom(3);
-			return;
-		}
-
-		const bounds = new google.maps.LatLngBounds();
-
-		newStops.forEach((stop, index) => {
-			const marker = new google.maps.Marker({
-				position: stop.location,
-				map: map.value,
-				title: stop.name,
-				icon: {
-					url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
-      <svg width="32" height="32" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-        <g fill="none">
-          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#dd4b3e"/>
-          <circle cx="24" cy="18" r="14" fill="#FFFFFF"/>
-          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#dd4b3e" text-anchor="middle">${
-				index + 1
-			}</text>
-        </g>
-      </svg>`)}`,
-					scaledSize: new google.maps.Size(32, 32),
-					anchor: new google.maps.Point(16, 32),
-				},
-			});
-			markers.value.push(marker);
-			bounds.extend(marker.getPosition());
-		});
-
-		if (newStops.length > 1) {
-			map.value.fitBounds(bounds);
-		} else {
-			map.value.setCenter(newStops[0].location);
-			map.value.setZoom(12);
-		}
+		updateMapMarkers(newStops);
 	},
 	{ deep: true }
 );

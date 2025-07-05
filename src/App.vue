@@ -13,10 +13,12 @@
 						v-model="searchQuery"
 						@input="getAutocompletePredictions"
 						type="text"
-						placeholder="Search locations"
-						:class="`w-full py-3 pl-11 pr-9 text-base outline-none text-black border-0 shadow-md ${
-							predictions.length ? 'rounded-t-lg rounded-b-none' : 'rounded-lg'
-						}`"
+						name="search"
+						placeholder="Search Route Locations"
+						:class="`w-full py-3 pl-11 pr-9 text-base outline-none text-black border-0 shadow-md
+						${predictions.length ? 'rounded-t-lg rounded-b-none' : 'rounded-lg'}
+						bg-opacity-75 bg-white hover:bg-opacity-100 focus:bg-opacity-100 active:bg-opacity-100
+						transition-all duration-200`"
 					/>
 					<div
 						class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
@@ -96,74 +98,128 @@
 				</ul>
 			</div>
 
-			<!-- Stops List!!!! -->
-			<div v-if="stops.length" class="mb-4 px-3">
-				<div class="flex items-center justify-between mb-2">
-					<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
-					<div class="text-xs text-gray-500 flex items-center">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="h-4 w-4 mr-1"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
-							/>
-						</svg>
-						Drag to reorder
+			<!-- Welcome/Instructions when no stops -->
+			<div v-if="!stops.length" class="p-3">
+				<div class="bg-white rounded-lg shadow-md p-6">
+					<h2 class="text-xl font-bold text-gray-800 mb-3">Route Planner</h2>
+					<div class="space-y-4">
+						<div>
+							<h3 class="font-medium text-gray-700 mb-2">What is this app?</h3>
+							<p class="text-gray-600">
+								This is a simple route planning tool that helps you map out multiple
+								destinations. Add locations, drag to reorder them, and visualize
+								your route on the map.
+							</p>
+						</div>
+						<div>
+							<h3 class="font-medium text-gray-700 mb-2">How to use it:</h3>
+							<ol class="list-decimal ml-5 text-gray-600 space-y-2">
+								<li>Search for a location using the search bar at the top</li>
+								<li>Click on a search result to add it to your route</li>
+								<li>Add multiple stops to create your complete route</li>
+								<li>Drag and drop to reorder your stops as needed</li>
+								<li>
+									The map will automatically update to show stops on your route
+								</li>
+							</ol>
+						</div>
+						<div class="bg-blue-50 p-3 rounded-md border border-blue-100">
+							<div class="flex">
+								<div class="flex-shrink-0">
+									<svg
+										class="h-5 w-5 text-blue-400"
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 20 20"
+										fill="currentColor"
+									>
+										<path
+											fill-rule="evenodd"
+											d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+											clip-rule="evenodd"
+										/>
+									</svg>
+								</div>
+								<div class="ml-3">
+									<p class="text-sm text-blue-700">
+										Get started by searching for your first destination above!
+									</p>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-				<draggable
-					v-model="stops"
-					item-key="name"
-					tag="ul"
-					class="space-y-2"
-					:animation="200"
-					ghost-class="opacity-50"
-					drag-class="dragging"
-				>
-					<template #item="{ element: stop, index }">
-						<li
-							class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 cursor-grab active:cursor-grabbing transition-colors"
-						>
-							<div class="flex items-center mr-3 text-gray-400">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									class="h-5 w-5"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
+			</div>
+
+			<!-- Stops List -->
+			<div v-if="stops.length" class="p-3">
+				<div class="bg-white rounded-lg shadow-md p-6">
+					<div class="flex items-center justify-between mb-2">
+						<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
+						<div class="text-xs text-gray-500 flex items-center">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-4 w-4 mr-1"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+								/>
+							</svg>
+							Drag to reorder
+						</div>
+					</div>
+					<draggable
+						v-model="stops"
+						item-key="name"
+						tag="ul"
+						class="space-y-2"
+						:animation="200"
+						ghost-class="opacity-50"
+						drag-class="dragging"
+					>
+						<template #item="{ element: stop, index }">
+							<li
+								class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 cursor-grab active:cursor-grabbing transition-colors"
+							>
+								<div class="flex items-center mr-3 text-gray-400">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										class="h-5 w-5"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M4 6h16M4 12h16M4 18h16"
+										/>
+									</svg>
+								</div>
+								<div
+									class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3 flex-shrink-0"
 								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
-										d="M4 6h16M4 12h16M4 18h16"
-									/>
-								</svg>
-							</div>
-							<div
-								class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3 flex-shrink-0"
-							>
-								{{ index + 1 }}
-							</div>
-							<span class="text-gray-800 text-sm flex-grow truncate">{{
-								stop.name
-							}}</span>
-							<button
-								@click.stop="removeStop(index)"
-								class="ml-3 w-6 h-6 text-2xl text-red-500 flex items-center justify-center hover:text-red-600 transition-colors flex-shrink-0"
-							>
-								&times;
-							</button>
-						</li>
-					</template>
-				</draggable>
+									{{ index + 1 }}
+								</div>
+								<span class="text-gray-800 text-sm flex-grow truncate">{{
+									stop.name
+								}}</span>
+								<button
+									@click.stop="removeStop(index)"
+									class="ml-3 w-6 h-6 text-2xl text-red-500 flex items-center justify-center hover:text-red-600 transition-colors flex-shrink-0"
+								>
+									&times;
+								</button>
+							</li>
+						</template>
+					</draggable>
+				</div>
 			</div>
 		</div>
 	</div>

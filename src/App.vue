@@ -129,7 +129,7 @@
 				>
 					<template #item="{ element: stop, index }">
 						<li
-							class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 last:border-0 cursor-grab active:cursor-grabbing transition-colors"
+							class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 cursor-grab active:cursor-grabbing transition-colors"
 						>
 							<div class="flex items-center mr-3 text-gray-400">
 								<svg
@@ -251,11 +251,23 @@ watch(
 
 		const bounds = new google.maps.LatLngBounds();
 
-		newStops.forEach(stop => {
+		newStops.forEach((stop, index) => {
 			const marker = new google.maps.Marker({
 				position: stop.location,
 				map: map.value,
 				title: stop.name,
+				icon: {
+					url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg width="32" height="32" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none">
+          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#4285F4"/>
+          <circle cx="24" cy="18" r="14" fill="#FFFFFF"/>
+          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#4285F4" text-anchor="middle">${index + 1}</text>
+        </g>
+      </svg>`)}`,
+					scaledSize: new google.maps.Size(32, 32),
+					anchor: new google.maps.Point(16, 32),
+				},
 			});
 			markers.value.push(marker);
 			bounds.extend(marker.getPosition());

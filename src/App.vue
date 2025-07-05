@@ -69,7 +69,7 @@
 						v-for="prediction in predictions"
 						:key="prediction.place_id"
 						@click="selectPlace(prediction.place_id)"
-						class="px-4 py-3 cursor-pointer hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-0"
+						class="px-4 py-3 cursor-pointer hover:bg-gray-100 flex items-center border-b border-gray-200"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -100,12 +100,53 @@
 			<div v-if="stops.length" class="mb-4 px-3">
 				<div class="flex items-center justify-between mb-2">
 					<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
+					<div class="text-xs text-gray-500 flex items-center">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="h-4 w-4 mr-1"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+							/>
+						</svg>
+						Drag to reorder
+					</div>
 				</div>
-				<draggable v-model="stops" item-key="name" tag="ul" class="space-y-2">
+				<draggable
+					v-model="stops"
+					item-key="name"
+					tag="ul"
+					class="space-y-2"
+					:animation="200"
+					ghost-class="opacity-50"
+					drag-class="dragging"
+				>
 					<template #item="{ element: stop, index }">
 						<li
-							class="flex items-center py-2 border-b border-gray-200 last:border-0 cursor-grab"
+							class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 last:border-0 cursor-grab active:cursor-grabbing transition-colors"
 						>
+							<div class="flex items-center mr-3 text-gray-400">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									class="h-5 w-5"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M4 6h16M4 12h16M4 18h16"
+									/>
+								</svg>
+							</div>
 							<div
 								class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3"
 							>

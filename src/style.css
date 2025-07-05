@@ -21,19 +21,6 @@ li:active {
 	transition: background-color 0.15s ease;
 }
 
-/* Material elevation shadows */
-.shadow-sm {
-	box-shadow:
-		0 1px 2px 0 rgba(60, 64, 67, 0.3),
-		0 1px 3px 1px rgba(60, 64, 67, 0.15);
-}
-
-.shadow-lg {
-	box-shadow:
-		0 1px 3px 0 rgba(60, 64, 67, 0.3),
-		0 4px 8px 3px rgba(60, 64, 67, 0.15);
-}
-
 /* Custom scrollbar for iOS feel */
 ::-webkit-scrollbar {
 	width: 0px;

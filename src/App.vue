@@ -101,20 +101,20 @@
 				<div class="flex items-center justify-between mb-2">
 					<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
 				</div>
-				<ul class="space-y-2">
-					<li
-						v-for="(stop, index) in stops"
-						:key="index"
-						class="flex items-center py-2 border-b border-gray-200 last:border-0"
-					>
-						<div
-							class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3"
+				<draggable v-model="stops" item-key="name" tag="ul" class="space-y-2">
+					<template #item="{ element: stop, index }">
+						<li
+							class="flex items-center py-2 border-b border-gray-200 last:border-0 cursor-grab"
 						>
-							{{ index + 1 }}
-						</div>
-						<span class="text-gray-800 text-sm">{{ stop.name }}</span>
-					</li>
-				</ul>
+							<div
+								class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3"
+							>
+								{{ index + 1 }}
+							</div>
+							<span class="text-gray-800 text-sm">{{ stop.name }}</span>
+						</li>
+					</template>
+				</draggable>
 			</div>
 		</div>
 	</div>
@@ -122,6 +122,7 @@
 
 <script setup>
 import { ref, onMounted, watch } from 'vue';
+import draggable from 'vuedraggable';
 
 const stops = ref([]);
 const searchQuery = ref('');

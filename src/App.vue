@@ -7,63 +7,30 @@
 			</div>
 
 			<!-- Search Input -->
-			<div class="relative my-3 px-3">
+			<div class="absolute my-3 px-3 w-full max-w-md top-0">
 				<div class="relative">
-					<input
-						v-model="searchQuery"
-						@input="getAutocompletePredictions"
-						type="text"
+					<input v-model="searchQuery" @input="getAutocompletePredictions" type="text"
 						placeholder="Search locations"
-						class="w-full bg-[#f2f2f7] py-3 px-9 rounded-lg text-base outline-none text-black border-0"
-					/>
-					<div
-						class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="h-5 w-5 text-gray-500"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-							/>
+						class="w-full py-3 px-9 rounded-lg text-base outline-none text-black border-0 shadow-md" />
+					<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none"
+							viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
 						</svg>
 					</div>
 				</div>
-				<ul
-					v-if="predictions.length"
-					class="absolute z-10 left-0 right-0 mt-1 bg-white rounded-lg shadow-lg overflow-hidden mx-3"
-				>
-					<li
-						v-for="prediction in predictions"
-						:key="prediction.place_id"
+				<ul v-if="predictions.length"
+					class="absolute z-10 left-0 right-0 mt-1 bg-white rounded-lg shadow-lg overflow-hidden mx-3">
+					<li v-for="prediction in predictions" :key="prediction.place_id"
 						@click="selectPlace(prediction.place_id)"
-						class="px-4 py-3 cursor-pointer hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-0"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="h-5 w-5 text-blue-500 mr-3 flex-shrink-0"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-							/>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-							/>
+						class="px-4 py-3 cursor-pointer hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-0">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 mr-3 flex-shrink-0"
+							fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
 						</svg>
 						<span class="text-gray-800 truncate">{{ prediction.description }}</span>
 					</li>
@@ -76,14 +43,10 @@
 					<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
 				</div>
 				<ul class="space-y-2">
-					<li
-						v-for="(stop, index) in stops"
-						:key="index"
-						class="flex items-center py-2 border-b border-gray-200 last:border-0"
-					>
+					<li v-for="(stop, index) in stops" :key="index"
+						class="flex items-center py-2 border-b border-gray-200 last:border-0">
 						<div
-							class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3"
-						>
+							class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3">
 							{{ index + 1 }}
 						</div>
 						<span class="text-gray-800 text-sm">{{ stop.name }}</span>
@@ -146,8 +109,9 @@ const selectPlace = async placeId => {
 const initMap = () => {
 	if (mapContainer.value) {
 		map.value = new google.maps.Map(mapContainer.value, {
-			center: { lat: -34.397, lng: 150.644 },
-			zoom: 8,
+			center: { lat: 39.8283, lng: -98.5795 },
+			zoom: 3,
+			disableDefaultUI: true
 		});
 	}
 };
@@ -175,8 +139,8 @@ watch(
 
 		if (newStops.length === 0) {
 			// Reset map view if no stops
-			map.value.setCenter({ lat: -34.397, lng: 150.644 });
-			map.value.setZoom(8);
+			map.value.setCenter({ lat: 39.8283, lng: -98.5795 });
+			map.value.setZoom(3);
 			return;
 		}
 

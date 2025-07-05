@@ -9,6 +9,7 @@
 		"prepare": "husky install"
 	},
 	"dependencies": {
+		"@googlemaps/js-api-loader": "^1.16.10",
 		"@unhead/vue": "^1.0.0",
 		"@vueuse/head": "^2.0.0",
 		"axios": "^1.10.0",

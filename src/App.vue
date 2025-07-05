@@ -172,6 +172,7 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
 import draggable from 'vuedraggable';
+import { Loader } from '@googlemaps/js-api-loader';
 
 const stops = ref([]);
 const searchQuery = ref('');
@@ -274,9 +275,18 @@ const selectPlace = async placeId => {
 	}
 };
 
-const initMap = () => {
+const initMap = async () => {
+	const loader = new Loader({
+		apiKey: 'REDACTED_MAPS_API_KEY',
+		version: 'weekly',
+		libraries: ['places'],
+	});
+
+	await loader.load();
+
 	if (mapContainer.value) {
-		map.value = new google.maps.Map(mapContainer.value, {
+		const { Map } = await google.maps.importLibrary('maps');
+		map.value = new Map(mapContainer.value, {
 			center: { lat: 39.8283, lng: -98.5795 },
 			zoom: 3,
 			disableDefaultUI: true,
@@ -299,15 +309,7 @@ onMounted(() => {
 		}
 	}
 
-	if (window.google && window.google.maps) {
-		initMap();
-	} else {
-		const script = document.createElement('script');
-		script.src = `https://maps.googleapis.com/maps/api/js?key=REDACTED_MAPS_API_KEY&libraries=places`;
-		script.async = true;
-		script.onload = initMap;
-		document.head.appendChild(script);
-	}
+	initMap();
 });
 
 watch(

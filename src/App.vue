@@ -148,11 +148,19 @@
 								</svg>
 							</div>
 							<div
-								class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3"
+								class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3 flex-shrink-0"
 							>
 								{{ index + 1 }}
 							</div>
-							<span class="text-gray-800 text-sm">{{ stop.name }}</span>
+							<span class="text-gray-800 text-sm flex-grow truncate">{{
+								stop.name
+							}}</span>
+							<button
+								@click.stop="removeStop(index)"
+								class="ml-3 w-6 h-6 text-2xl text-red-500 flex items-center justify-center hover:text-red-600 transition-colors flex-shrink-0"
+							>
+								&times;
+							</button>
 						</li>
 					</template>
 				</draggable>
@@ -173,6 +181,10 @@ let debounceTimer = null;
 const map = ref(null);
 const mapContainer = ref(null);
 const markers = ref([]);
+
+const removeStop = index => {
+	stops.value.splice(index, 1);
+};
 
 const getAutocompletePredictions = () => {
 	clearTimeout(debounceTimer);
@@ -200,7 +212,10 @@ const selectPlace = async placeId => {
 		if (data.result) {
 			const place = data.result;
 			stops.value.push({
-				name: place.formatted_address,
+				name:
+					place.name !== undefined && place.name !== ''
+						? place.name
+						: place.formatted_address,
 				location: place.geometry.location,
 			});
 			searchQuery.value = '';
@@ -222,6 +237,19 @@ const initMap = () => {
 };
 
 onMounted(() => {
+	const savedStops = localStorage.getItem('savedStops');
+	if (savedStops) {
+		try {
+			const parsedStops = JSON.parse(savedStops);
+			if (Array.isArray(parsedStops)) {
+				stops.value = parsedStops;
+			}
+		} catch (e) {
+			console.error('Error loading saved stops:', e);
+			localStorage.removeItem('savedStops');
+		}
+	}
+
 	if (window.google && window.google.maps) {
 		initMap();
 	} else {
@@ -236,6 +264,7 @@ onMounted(() => {
 watch(
 	stops,
 	newStops => {
+		localStorage.setItem('savedStops', JSON.stringify(newStops));
 		if (!map.value) return;
 
 		// Clear existing markers
@@ -260,9 +289,11 @@ watch(
 					url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
       <svg width="32" height="32" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
         <g fill="none">
-          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#4285F4"/>
+          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#dd4b3e"/>
           <circle cx="24" cy="18" r="14" fill="#FFFFFF"/>
-          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#4285F4" text-anchor="middle">${index + 1}</text>
+          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#dd4b3e" text-anchor="middle">${
+				index + 1
+			}</text>
         </g>
       </svg>`)}`,
 					scaledSize: new google.maps.Size(32, 32),

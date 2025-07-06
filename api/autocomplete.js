@@ -5,6 +5,7 @@ export default async function handler(req, res) {
 		search
 	)}&key=${apiKey}`;
 
+	console.log('Google Maps API Key:', process.env.GOOGLE_MAPS_API_KEY);
 	console.log(`Fetching autocomplete data from: ${url}`);
 	try {
 		const response = await fetch(url);

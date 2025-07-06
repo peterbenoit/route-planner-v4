@@ -219,18 +219,20 @@
 							</li>
 						</template>
 					</draggable>
-					<button
-						@click="handleSortRoute"
-						class="w-full bg-blue-500 text-white py-3 rounded-md font-bold hover:bg-blue-600 transition-colors mb-4"
-					>
-						Sort Route
-					</button>
-					<button
-						@click="openGoogleMaps"
-						class="w-full bg-green-500 text-white py-3 rounded-md font-bold hover:bg-green-600 transition-colors"
-					>
-						Open in Google Maps
-					</button>
+					<div class="flex gap-3 mb-4">
+						<button
+							@click="openGoogleMaps"
+							class="flex-1 bg-green-500 text-white py-3 rounded-md font-bold hover:bg-green-600 transition-colors"
+						>
+							Open in Google Maps
+						</button>
+						<button
+							@click="handleSortRoute"
+							class="w-24 bg-blue-500 text-white py-3 rounded-md font-bold hover:bg-blue-600 transition-colors"
+						>
+							Sort
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -1,6 +1,7 @@
 <template>
 	<div class="min-h-screen bg-white w-full">
-		<div class="w-full pb-0">
+		<div class="w-full pb-16">
+			<!-- Added pb-16 to prevent content from being hidden behind the sticky panel -->
 			<!-- Map -->
 			<div class="w-full">
 				<div class="w-full h-[300px]" ref="mapContainer"></div>
@@ -99,7 +100,7 @@
 			</div>
 
 			<!-- Welcome/Instructions when no stops -->
-			<div v-if="!stops.length" class="p-3">
+			<div v-if="!stops.length" class="p-3 pt-0">
 				<div class="bg-white rounded-lg shadow-md p-6">
 					<h2 class="text-xl font-bold text-gray-800 mb-3">Route Planner</h2>
 					<div class="space-y-4">
@@ -151,10 +152,10 @@
 			</div>
 
 			<!-- Stops List -->
-			<div v-if="stops.length" class="p-3">
-				<div class="bg-white rounded-lg shadow-md p-6">
-					<div class="flex items-center justify-between mb-4">
-						<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
+			<div v-if="stops.length" class="px-3">
+				<div class="bg-white shadow-md p-6">
+					<div class="flex items-center justify-between mb-3">
+						<h2 class="text-lg font-medium text-gray-800">Waypoints</h2>
 						<div class="text-xs text-gray-500 flex items-center">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -177,7 +178,7 @@
 						v-model="stops"
 						item-key="name"
 						tag="ul"
-						class="space-y-2 mb-4"
+						class="space-y-2"
 						:animation="200"
 						ghost-class="opacity-50"
 						drag-class="dragging"
@@ -219,21 +220,50 @@
 							</li>
 						</template>
 					</draggable>
-					<div class="flex gap-3 mb-4">
-						<button
-							@click="openGoogleMaps"
-							class="flex-1 bg-green-500 text-white py-3 rounded-md font-bold hover:bg-green-600 transition-colors"
-						>
-							Open in Google Maps
-						</button>
-						<button
-							@click="handleSortRoute"
-							class="w-24 bg-blue-500 text-white py-3 rounded-md font-bold hover:bg-blue-600 transition-colors"
-						>
-							Sort
-						</button>
-					</div>
 				</div>
+			</div>
+		</div>
+
+		<!-- Sticky Bottom Action Panel -->
+		<div
+			v-if="stops.length > 0"
+			class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 px-4 py-3 z-20"
+		>
+			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
+				<button
+					@click="openGoogleMaps"
+					class="flex-1 flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 py-2.5 px-4 rounded-full font-medium hover:bg-blue-50 transition-colors shadow-sm"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						class="h-5 w-5"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+					>
+						<path
+							d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+						/>
+					</svg>
+					Open in Google Maps
+				</button>
+				<button
+					@click="handleSortRoute"
+					class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-6 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="18px"
+						height="18px"
+						viewBox="0 0 56 56"
+					>
+						<path
+							fill="currentColor"
+							fill-rule="evenodd"
+							d="M15.172 10a2 2 0 0 1 2 2v27.2l3.785-3.786a2 2 0 0 1 2.828 2.829l-7.07 7.07l-.122.113l-.128.1a2 2 0 0 1-2.63-.038l-.178-.174l-7.071-7.071a2 2 0 0 1 2.828-2.829l3.758 3.758V12a2 2 0 0 1 2-2M31 28a2 2 0 1 1 0 4h-8a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4z"
+						/>
+					</svg>
+					Sort Route
+				</button>
 			</div>
 		</div>
 	</div>
@@ -257,7 +287,8 @@ const removeStop = index => {
 	stops.value.splice(index, 1);
 };
 
-const openGoogleMaps = () => {
+// Backup: open Google Maps with lat/lon coordinates
+const openGoogleMapsLatLng = () => {
 	if (stops.value.length === 0) return;
 
 	const waypoints = stops.value
@@ -265,6 +296,18 @@ const openGoogleMaps = () => {
 		.join('/');
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
+	console.log('Opening Google Maps with lat/lon URL:', url);
+	window.open(url, '_blank');
+};
+
+// Main: open Google Maps with place names
+const openGoogleMaps = () => {
+	if (stops.value.length === 0) return;
+
+	const waypoints = stops.value.map(stop => encodeURIComponent(stop.name)).join('/');
+
+	const url = `https://www.google.com/maps/dir/${waypoints}`;
+	console.log('Opening Google Maps with name-based URL:', url);
 	window.open(url, '_blank');
 };
 

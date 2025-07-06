@@ -1,7 +1,6 @@
 <template>
 	<div class="min-h-screen bg-white w-full">
 		<div class="w-full pb-16">
-			<!-- Added pb-16 to prevent content from being hidden behind the sticky panel -->
 			<!-- Map -->
 			<div class="w-full">
 				<div class="w-full h-[300px]" ref="mapContainer"></div>
@@ -156,22 +155,28 @@
 				<div class="bg-white shadow-md p-6">
 					<div class="flex items-center justify-between mb-3">
 						<h2 class="text-lg font-medium text-gray-800">Waypoints</h2>
-						<div class="text-xs text-gray-500 flex items-center">
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								class="h-4 w-4 mr-1"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
-								/>
-							</svg>
-							Drag to reorder
+						<div class="flex items-center space-x-2 text-xs text-gray-500">
+							<div class="flex items-center">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									class="h-4 w-4 mr-1"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+									/>
+								</svg>
+								<span>Drag to reorder</span>
+							</div>
+							<span class="text-gray-300">|</span>
+							<button @click="stops = []" class="text-red-500 hover:underline">
+								Clear All
+							</button>
 						</div>
 					</div>
 					<draggable

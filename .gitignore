@@ -6,4 +6,5 @@ dist/
 .DS_Store
 package-lock.json
 .vercel
-scripts/project-structure.json
+scripts
+docs

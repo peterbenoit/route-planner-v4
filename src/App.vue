@@ -153,7 +153,7 @@
 			<!-- Stops List -->
 			<div v-if="stops.length" class="p-3">
 				<div class="bg-white rounded-lg shadow-md p-6">
-					<div class="flex items-center justify-between mb-2">
+					<div class="flex items-center justify-between mb-4">
 						<h2 class="text-lg font-medium text-gray-800">Your Route</h2>
 						<div class="text-xs text-gray-500 flex items-center">
 							<svg
@@ -177,7 +177,7 @@
 						v-model="stops"
 						item-key="name"
 						tag="ul"
-						class="space-y-2"
+						class="space-y-2 mb-4"
 						:animation="200"
 						ghost-class="opacity-50"
 						drag-class="dragging"
@@ -219,6 +219,18 @@
 							</li>
 						</template>
 					</draggable>
+					<button
+						@click="handleSortRoute"
+						class="w-full bg-blue-500 text-white py-3 rounded-md font-bold hover:bg-blue-600 transition-colors mb-4"
+					>
+						Sort Route
+					</button>
+					<button
+						@click="openGoogleMaps"
+						class="w-full bg-green-500 text-white py-3 rounded-md font-bold hover:bg-green-600 transition-colors"
+					>
+						Open in Google Maps
+					</button>
 				</div>
 			</div>
 		</div>
@@ -241,6 +253,17 @@ const markers = ref([]);
 
 const removeStop = index => {
 	stops.value.splice(index, 1);
+};
+
+const openGoogleMaps = () => {
+	if (stops.value.length === 0) return;
+
+	const waypoints = stops.value
+		.map(stop => `${stop.location.lat},${stop.location.lng}`)
+		.join('/');
+
+	const url = `https://www.google.com/maps/dir/${waypoints}`;
+	window.open(url, '_blank');
 };
 
 const updateMapMarkers = newStops => {
@@ -329,6 +352,63 @@ const selectPlace = async placeId => {
 	} catch (error) {
 		console.error('Error fetching place details:', error);
 	}
+};
+
+const sortWaypointsByProximity = async waypoints => {
+	if (!waypoints || waypoints.length === 0) return [];
+
+	const sorted = [waypoints[0]];
+	const remaining = waypoints.slice(1);
+
+	while (remaining.length) {
+		const last = sorted[sorted.length - 1];
+		let nearestIndex = 0;
+		let nearestDistance = Number.POSITIVE_INFINITY;
+
+		for (let i = 0; i < remaining.length; i++) {
+			const wp = remaining[i];
+			const dLat = wp.lat - last.lat;
+			const dLng = wp.lng - last.lng;
+			const dist = dLat * dLat + dLng * dLng;
+			if (dist < nearestDistance) {
+				nearestDistance = dist;
+				nearestIndex = i;
+			}
+		}
+
+		sorted.push(remaining.splice(nearestIndex, 1)[0]);
+	}
+
+	return sorted;
+};
+
+const handleSortRoute = async () => {
+	if (stops.value.length === 0) return;
+
+	// Validate all waypoints have lat and lng
+	for (const stop of stops.value) {
+		if (
+			!stop.location ||
+			typeof stop.location.lat !== 'number' ||
+			typeof stop.location.lng !== 'number'
+		) {
+			alert('One or more stops have invalid location data. Cannot sort route.');
+			return;
+		}
+	}
+
+	// Map stops to simple lat/lng objects for sorting
+	const waypoints = stops.value.map(s => ({ lat: s.location.lat, lng: s.location.lng }));
+
+	const sortedCoords = await sortWaypointsByProximity(waypoints);
+
+	// Build new stops array in sorted order
+	const sortedStops = sortedCoords.map(coord =>
+		stops.value.find(stop => stop.location.lat === coord.lat && stop.location.lng === coord.lng)
+	);
+
+	// Update stops with sorted array
+	stops.value = sortedStops.filter(Boolean);
 };
 
 const initMap = async () => {

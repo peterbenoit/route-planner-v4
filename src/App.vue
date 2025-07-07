@@ -1,13 +1,13 @@
 <template>
-	<div class="min-h-screen bg-white w-full">
+	<div class="min-h-screen bg-white w-full z-10 relative">
 		<div class="w-full pb-16">
 			<!-- Map -->
-			<div class="w-full">
-				<div class="w-full h-[300px]" ref="mapContainer"></div>
+			<div class="w-full relative" style="z-index: 0">
+				<div class="w-full h-[300px]" ref="mapContainer" style="z-index: 0"></div>
 			</div>
 
 			<!-- Search Input -->
-			<div class="absolute my-3 px-3 w-full max-w-md top-0">
+			<div class="absolute my-3 px-3 w-full max-w-md top-0 z-10">
 				<div class="relative">
 					<input
 						v-model="searchQuery"
@@ -188,13 +188,14 @@
 						ghost-class="opacity-50"
 						drag-class="dragging"
 						handle=".drag-handle"
+						:forceFallback="true"
 					>
 						<template #item="{ element: stop, index }">
 							<li
 								class="group flex items-center py-3 pr-3 pl-1 border border-gray-200 rounded-md bg-white hover:bg-gray-50 transition-colors"
 							>
 								<div
-									class="flex items-center mr-1 text-gray-400 drag-handle cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+									class="flex items-center mr-1 text-gray-400 drag-handle opacity-0 group-hover:opacity-100 transition-opacity"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"

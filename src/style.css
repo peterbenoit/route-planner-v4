@@ -42,3 +42,28 @@ li:active {
 .map-control {
 	user-select: none;
 }
+
+.drag-handle {
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+}
+
+.drag-handle:active {
+	cursor: grabbing;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+}
+
+/* Prevent text selection on draggable items */
+.dragging,
+.dragging * {
+	user-select: none !important;
+	-webkit-user-select: none !important;
+	-moz-user-select: none !important;
+	-ms-user-select: none !important;
+}

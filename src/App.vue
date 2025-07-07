@@ -1,5 +1,5 @@
 <template>
-	<div class="min-h-screen bg-white w-full z-10 relative">
+	<div class="min-h-screen bg-white max-w-4xl mx-auto z-10 relative">
 		<div class="w-full pb-16">
 			<!-- Map -->
 			<div class="w-full relative" style="z-index: 0">

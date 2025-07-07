@@ -117,9 +117,19 @@
 								<li>Search for a location using the search bar at the top</li>
 								<li>Click on a search result to add it to your route</li>
 								<li>Add multiple stops to create your complete route</li>
-								<li>Drag and drop to reorder your stops as needed</li>
 								<li>
-									The map will automatically update to show stops on your route
+									Hover over waypoints to reveal the drag handle, then drag to
+									reorder them
+								</li>
+								<li>
+									Click the "Sort Route" button to automatically optimize the
+									order by proximity
+								</li>
+								<li>Use "Open in Google Maps" to view turn-by-turn directions</li>
+								<li>Click "Clear All" to remove all waypoints and start over</li>
+								<li>
+									Your route is automatically saved and will persist between
+									visits
 								</li>
 							</ol>
 						</div>

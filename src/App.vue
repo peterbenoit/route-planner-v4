@@ -100,7 +100,7 @@
 
 			<!-- Welcome/Instructions when no stops -->
 			<div v-if="!stops.length" class="p-3 pt-0">
-				<div class="bg-white p-6">
+				<div class="bg-white pt-6 p-3">
 					<h2 class="text-xl font-bold text-gray-800 mb-3">Route Planner</h2>
 					<div class="space-y-4">
 						<div>
@@ -152,7 +152,7 @@
 
 			<!-- Stops List -->
 			<div v-if="stops.length" class="p-3 pt-0">
-				<div class="bg-white p-6">
+				<div class="bg-white pt-6 p-3">
 					<div class="flex items-center justify-between mb-3">
 						<h2 class="text-xl font-bold text-gray-800 mb-3">Waypoints</h2>
 						<div class="flex items-center space-x-2 text-xs text-gray-500">

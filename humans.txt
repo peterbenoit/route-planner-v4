@@ -1,0 +1,18 @@
+/* TEAM */
+Developer: Peter Benoit
+Contact: peterbenoit [at] example.com
+Location: United States
+
+/* THANKS */
+Google Maps API: For location services and mapping functionality
+Vue.js: For the reactive frontend framework
+Tailwind CSS: For utility-first styling
+Vuedraggable: For drag and drop functionality
+Vite: For fast development and build tooling
+
+/* SITE */
+Last update: 2025/01/07
+Language: English
+Doctype: HTML5
+IDE: Visual Studio Code
+Technologies: Vue 3, JavaScript, HTML5, CSS3, Google Maps API

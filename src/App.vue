@@ -101,7 +101,20 @@
 			<!-- Welcome/Instructions when no stops -->
 			<div v-if="!stops.length" class="p-3 pt-0">
 				<div class="bg-white pt-6 p-3">
-					<h2 class="text-xl font-bold text-gray-800 mb-3">Route Planner</h2>
+					<div class="flex items-center justify-between mb-3">
+						<h2 class="text-xl font-bold text-gray-800">Route Planner</h2>
+						<div
+							v-if="savedRoutes.length > 0"
+							class="flex items-center space-x-2 text-xs text-gray-500"
+						>
+							<button
+								@click="showLoadModal = true"
+								class="text-blue-500 hover:underline"
+							>
+								Load Saved Route
+							</button>
+						</div>
+					</div>
 					<div class="space-y-4">
 						<div>
 							<h3 class="font-medium text-gray-700 mb-2">What is this app?</h3>
@@ -126,10 +139,11 @@
 									order by proximity
 								</li>
 								<li>Use "Open in Google Maps" to view turn-by-turn directions</li>
+								<li>Save your routes with custom names for easy access later</li>
 								<li>Click "Clear All" to remove all waypoints and start over</li>
 								<li>
-									Your route is automatically saved and will persist between
-									visits
+									Your current route is automatically saved and will persist
+									between visits
 								</li>
 							</ol>
 						</div>
@@ -164,8 +178,34 @@
 			<div v-if="stops.length" class="p-3 pt-0">
 				<div class="bg-white pt-6 p-3">
 					<div class="flex items-center justify-between mb-3">
-						<h2 class="text-xl font-bold text-gray-800 mb-3">Waypoints</h2>
+						<h2 class="text-xl font-bold text-gray-800 mb-3">
+							{{ currentRouteName || 'Waypoints' }}
+						</h2>
 						<div class="flex items-center space-x-2 text-xs text-gray-500">
+							<button
+								v-if="stops.length >= 2"
+								@click="showSaveModal = true"
+								class="text-blue-500 hover:underline"
+							>
+								Save Route
+							</button>
+							<span
+								v-if="stops.length >= 2 && savedRoutes.length > 0"
+								class="text-gray-300"
+								>|</span
+							>
+							<button
+								v-if="savedRoutes.length > 0"
+								@click="showLoadModal = true"
+								class="text-blue-500 hover:underline"
+							>
+								Load Route
+							</button>
+							<span
+								v-if="stops.length >= 2 || savedRoutes.length > 0"
+								class="text-gray-300"
+								>|</span
+							>
 							<div class="flex items-center">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -244,6 +284,87 @@
 			</div>
 		</div>
 
+		<!-- Save Route Modal -->
+		<div
+			v-if="showSaveModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Save Route</h3>
+				<input
+					v-model="saveRouteName"
+					type="text"
+					placeholder="Enter route name"
+					class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
+					@keyup.enter="saveRoute"
+				/>
+				<div class="flex gap-3 justify-end">
+					<button
+						@click="showSaveModal = false"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Cancel
+					</button>
+					<button
+						@click="saveRoute"
+						:disabled="!saveRouteName.trim()"
+						class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
+					>
+						Save
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Load Route Modal -->
+		<div
+			v-if="showLoadModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Load Route</h3>
+				<div v-if="savedRoutes.length === 0" class="text-gray-500 text-center py-4">
+					No saved routes found
+				</div>
+				<div v-else class="space-y-2 max-h-64 overflow-y-auto">
+					<div
+						v-for="route in savedRoutes"
+						:key="route.id"
+						class="flex items-center justify-between p-3 border border-gray-200 rounded-md hover:bg-gray-50"
+					>
+						<div class="flex-grow">
+							<div class="font-medium text-gray-800">{{ route.name }}</div>
+							<div class="text-sm text-gray-500">
+								{{ route.stops.length }} stops • {{ formatDate(route.createdAt) }}
+							</div>
+						</div>
+						<div class="flex gap-2">
+							<button
+								@click="loadRoute(route)"
+								class="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+							>
+								Load
+							</button>
+							<button
+								@click="deleteRoute(route.id)"
+								class="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700"
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="flex justify-end mt-4">
+					<button
+						@click="showLoadModal = false"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+
 		<!-- Sticky Bottom Action Panel -->
 		<div
 			v-if="stops.length > 0"
@@ -299,6 +420,11 @@ import { Loader } from '@googlemaps/js-api-loader';
 const stops = ref([]);
 const searchQuery = ref('');
 const predictions = ref([]);
+const currentRouteName = ref('');
+const showSaveModal = ref(false);
+const showLoadModal = ref(false);
+const saveRouteName = ref('');
+const savedRoutes = ref([]);
 let debounceTimer = null;
 
 const map = ref(null);
@@ -309,8 +435,68 @@ const removeStop = index => {
 	stops.value.splice(index, 1);
 };
 
+const loadSavedRoutes = () => {
+	const routes = localStorage.getItem('savedRoutes');
+	if (routes) {
+		try {
+			savedRoutes.value = JSON.parse(routes);
+		} catch (e) {
+			console.error('Error loading saved routes:', e);
+			savedRoutes.value = [];
+		}
+	}
+};
+
+const saveRoute = () => {
+	if (!saveRouteName.value.trim() || stops.value.length < 2) return;
+
+	let routeName = saveRouteName.value.trim();
+
+	// Check for existing routes and auto-increment if needed
+	const existingNames = savedRoutes.value.map(route => route.name.toLowerCase());
+	let counter = 1;
+	let finalName = routeName;
+
+	while (existingNames.includes(finalName.toLowerCase())) {
+		counter++;
+		finalName = `${routeName} (${counter})`;
+	}
+
+	const route = {
+		id: Date.now().toString(),
+		name: finalName,
+		stops: [...stops.value],
+		createdAt: new Date().toISOString(),
+	};
+
+	savedRoutes.value.push(route);
+	localStorage.setItem('savedRoutes', JSON.stringify(savedRoutes.value));
+
+	currentRouteName.value = route.name;
+	saveRouteName.value = '';
+	showSaveModal.value = false;
+};
+
+const loadRoute = route => {
+	stops.value = [...route.stops];
+	currentRouteName.value = route.name;
+	showLoadModal.value = false;
+};
+
+const deleteRoute = routeId => {
+	if (confirm('Are you sure you want to delete this route?')) {
+		savedRoutes.value = savedRoutes.value.filter(route => route.id !== routeId);
+		localStorage.setItem('savedRoutes', JSON.stringify(savedRoutes.value));
+	}
+};
+
+const formatDate = dateString => {
+	return new Date(dateString).toLocaleDateString();
+};
+
 const clearAll = () => {
 	stops.value = [];
+	currentRouteName.value = '';
 };
 
 // Backup: open Google Maps with lat/lon coordinates
@@ -512,6 +698,7 @@ const initMap = async () => {
 };
 
 onMounted(() => {
+	loadSavedRoutes();
 	const savedStops = localStorage.getItem('savedStops');
 	if (savedStops) {
 		try {
@@ -532,6 +719,14 @@ watch(
 	newStops => {
 		localStorage.setItem('savedStops', JSON.stringify(newStops));
 		updateMapMarkers(newStops);
+	},
+	{ deep: true }
+);
+
+watch(
+	savedRoutes,
+	() => {
+		// Force reactivity update when savedRoutes changes
 	},
 	{ deep: true }
 );

@@ -275,7 +275,6 @@
 </template>
 
 <script setup>
-console.log('App.vue script initialized');
 import { ref, onMounted, watch } from 'vue';
 import draggable from 'vuedraggable';
 import { Loader } from '@googlemaps/js-api-loader';
@@ -290,15 +289,11 @@ const mapContainer = ref(null);
 const markers = [];
 
 const removeStop = index => {
-	console.log('removeStop called for index:', index, 'current stops:', stops.value);
 	stops.value.splice(index, 1);
-	console.log('stops.value now:', stops.value);
 };
 
 const clearAll = () => {
-	console.log('clearAll() called, current stops:', stops.value);
 	stops.value = [];
-	console.log('stops.value now:', stops.value);
 };
 
 // Backup: open Google Maps with lat/lon coordinates
@@ -310,7 +305,6 @@ const openGoogleMapsLatLng = () => {
 		.join('/');
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
-	console.log('Opening Google Maps with lat/lon URL:', url);
 	window.open(url, '_blank');
 };
 
@@ -321,50 +315,34 @@ const openGoogleMaps = () => {
 	const waypoints = stops.value.map(stop => encodeURIComponent(stop.name)).join('/');
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
-	console.log('Opening Google Maps with name-based URL:', url);
 	window.open(url, '_blank');
 };
 
 const updateMapMarkers = newStops => {
-	console.log('--- updateMapMarkers entry ---');
-	console.log('updateMapMarkers called with stops:', newStops);
-	console.log('Markers array before clear:', markers.length);
 	if (!map.value) return;
 
 	// Clear existing markers with support for both Marker and AdvancedMarkerElement
-	console.log('Clearing existing markers...');
 	markers.forEach((marker, i) => {
-		console.log(`Removing marker ${i}:`, marker);
 		if (typeof marker.setMap === 'function') {
-			// Remove classic Marker
 			marker.setMap(null);
-			console.log(`Marker ${i} setMap(null) called`);
-			console.log(`Marker ${i} getMap() after removal:`, marker.getMap());
 		} else if ('map' in marker) {
-			// Remove AdvancedMarkerElement
 			marker.map = null;
-			console.log(`Advanced marker ${i}.map = null called`);
-			// For advanced markers, getMap may not exist
 		} else {
 			console.warn(`Marker ${i} could not be removed: no setMap or map property`);
 		}
 	});
 	markers.length = 0;
-	console.log('Markers after clear loop, getMap for each (should be null):', markers);
 
 	if (newStops.length === 0) {
-		console.log('No stops left, resetting map view');
 		// Reset map view if no stops
 		map.value.setCenter({ lat: 39.8283, lng: -98.5795 });
 		map.value.setZoom(3);
 		return;
 	}
 
-	console.log('Rendering new stop markers for:', newStops);
 	const bounds = new google.maps.LatLngBounds();
 
 	newStops.forEach((stop, index) => {
-		console.log(`Adding marker ${index + 1} for`, stop.name, stop.location);
 		const marker = new google.maps.Marker({
 			position: stop.location,
 			map: map.value,
@@ -385,11 +363,9 @@ const updateMapMarkers = newStops => {
 			},
 		});
 		markers.push(marker);
-		console.log(`Marker ${index + 1} getMap() after creation:`, marker.getMap());
 		bounds.extend(marker.getPosition());
 	});
 
-	console.log('Total markers after render:', markers.length);
 	if (newStops.length > 1) {
 		map.value.fitBounds(bounds);
 	} else {
@@ -404,7 +380,6 @@ const getAutocompletePredictions = () => {
 		predictions.value = [];
 		return;
 	}
-	console.log('Fetching autocomplete for:', searchQuery.value);
 	debounceTimer = setTimeout(async () => {
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
@@ -415,11 +390,10 @@ const getAutocompletePredictions = () => {
 		} catch (error) {
 			console.error('Error fetching autocomplete predictions:', error);
 		}
-	}, 300); // 300ms debounce
+	}, 300);
 };
 
 const selectPlace = async placeId => {
-	console.log('selectPlace called with placeId:', placeId);
 	try {
 		const response = await fetch(`/api/placedetails?placeId=${placeId}`);
 		const data = await response.json();
@@ -432,7 +406,6 @@ const selectPlace = async placeId => {
 						: place.formatted_address,
 				location: place.geometry.location,
 			});
-			console.log('stops after selectPlace:', stops.value);
 			searchQuery.value = '';
 			predictions.value = [];
 		}
@@ -506,7 +479,6 @@ const initMap = async () => {
 	});
 
 	await loader.load();
-	console.log('Google Maps API loaded, initializing map');
 
 	if (mapContainer.value) {
 		const { Map } = await google.maps.importLibrary('maps');
@@ -535,14 +507,12 @@ onMounted(() => {
 			localStorage.removeItem('savedStops');
 		}
 	}
-	console.log('Loaded savedStops from localStorage:', savedStops);
 	initMap();
 });
 
 watch(
 	stops,
 	newStops => {
-		console.log('watch on stops triggered with:', newStops);
 		localStorage.setItem('savedStops', JSON.stringify(newStops));
 		updateMapMarkers(newStops);
 	},

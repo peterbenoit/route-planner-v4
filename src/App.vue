@@ -220,8 +220,10 @@
 								}}</span>
 								<button
 									@click.stop="removeStop(index)"
-									class="ml-3 w-6 h-6 text-2xl text-red-500 flex items-center justify-center hover:text-red-600 transition-colors flex-shrink-0"
+									class="ml-3 w-6 h-6 text-2xl text-red-500 flex items-center justify-center hover:text-red-600 transition-colors flex-shrink-0 cursor-pointer"
+									aria-label="Remove this stop"
 								>
+									<span class="sr-only">Remove stop</span>
 									&times;
 								</button>
 							</li>

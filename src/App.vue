@@ -151,8 +151,8 @@
 			</div>
 
 			<!-- Stops List -->
-			<div v-if="stops.length" class="px-3">
-				<div class="bg-white shadow-md p-6">
+			<div v-if="stops.length" class="px-3 bg-gray-50 min-h-full">
+				<div class="bg-white p-6 min-h-screen">
 					<div class="flex items-center justify-between mb-3">
 						<h2 class="text-lg font-medium text-gray-800">Waypoints</h2>
 						<div class="flex items-center space-x-2 text-xs text-gray-500">
@@ -237,7 +237,7 @@
 		<!-- Sticky Bottom Action Panel -->
 		<div
 			v-if="stops.length > 0"
-			class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 px-4 py-3 z-20"
+			class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 px-4 py-3 z-20 max-w-4xl mx-auto"
 		>
 			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
 				<button

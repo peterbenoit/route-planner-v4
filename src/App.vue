@@ -187,29 +187,31 @@
 						:animation="200"
 						ghost-class="opacity-50"
 						drag-class="dragging"
+						handle=".drag-handle"
 					>
 						<template #item="{ element: stop, index }">
 							<li
-								class="flex items-center py-3 px-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 cursor-grab active:cursor-grabbing transition-colors"
+								class="group flex items-center py-3 pr-3 pl-1 border border-gray-200 rounded-md bg-white hover:bg-gray-50 transition-colors"
 							>
-								<div class="flex items-center mr-3 text-gray-400">
+								<div
+									class="flex items-center mr-1 text-gray-400 drag-handle cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
-										class="h-5 w-5"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
+										width="18"
+										height="18"
+										viewBox="0 0 15 15"
 									>
 										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M4 6h16M4 12h16M4 18h16"
+											fill="currentColor"
+											fill-rule="evenodd"
+											d="M5.5 4.625a1.125 1.125 0 1 0 0-2.25a1.125 1.125 0 0 0 0 2.25m4 0a1.125 1.125 0 1 0 0-2.25a1.125 1.125 0 0 0 0 2.25M10.625 7.5a1.125 1.125 0 1 1-2.25 0a1.125 1.125 0 0 1 2.25 0M5.5 8.625a1.125 1.125 0 1 0 0-2.25a1.125 1.125 0 0 0 0 2.25m5.125 2.875a1.125 1.125 0 1 1-2.25 0a1.125 1.125 0 0 1 2.25 0M5.5 12.625a1.125 1.125 0 1 0 0-2.25a1.125 1.125 0 0 0 0 2.25"
+											clip-rule="evenodd"
 										/>
 									</svg>
 								</div>
 								<div
-									class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-3 flex-shrink-0"
+									class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-2 flex-shrink-0"
 								>
 									{{ index + 1 }}
 								</div>

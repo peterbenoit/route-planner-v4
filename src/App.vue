@@ -237,7 +237,8 @@
 			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
 				<button
 					@click="openGoogleMaps"
-					class="flex-1 flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 py-2.5 px-4 rounded-full font-medium hover:bg-blue-50 transition-colors shadow-sm"
+					:disabled="stops.length <= 1"
+					class="flex-1 flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 py-2.5 px-4 rounded-full font-medium hover:bg-blue-50 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +254,8 @@
 				</button>
 				<button
 					@click="handleSortRoute"
-					class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-6 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm"
+					:disabled="stops.length <= 1"
+					class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-6 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-blue-300"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"

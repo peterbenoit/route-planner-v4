@@ -9,18 +9,18 @@
 	"orientation": "portrait-primary",
 	"icons": [
 		{
-			"src": "/favicon.svg",
+			"src": "/icons/favicon.svg",
 			"sizes": "any",
 			"type": "image/svg+xml",
 			"purpose": "any maskable"
 		},
 		{
-			"src": "/icon-192.png",
+			"src": "/icons/android-chrome-192x192.png",
 			"sizes": "192x192",
 			"type": "image/png"
 		},
 		{
-			"src": "/icon-512.png",
+			"src": "/icons/android-chrome-512x512.png",
 			"sizes": "512x512",
 			"type": "image/png"
 		}
@@ -28,14 +28,14 @@
 	"categories": ["travel", "navigation", "utilities"],
 	"screenshots": [
 		{
-			"src": "/screenshot-wide.png",
+			"src": "/screenshots/screenshot-wide.png",
 			"sizes": "1280x720",
 			"type": "image/png",
 			"form_factor": "wide"
 		},
 		{
-			"src": "/screenshot-narrow.png",
-			"sizes": "750x1334",
+			"src": "/screenshots/screenshot-narrow.png",
+			"sizes": "406x760",
 			"type": "image/png",
 			"form_factor": "narrow"
 		}

@@ -261,10 +261,33 @@
 										/>
 									</svg>
 								</div>
-								<div
-									class="h-6 w-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-medium mr-2 flex-shrink-0"
-								>
-									{{ index + 1 }}
+								<div class="mr-2 flex-shrink-0">
+									<svg
+										width="24"
+										height="24"
+										class="relative top-[1px]"
+										viewBox="0 0 56 56"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<g fill="none">
+											<path
+												d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z"
+												fill="#228B22"
+											/>
+											<circle cx="24" cy="18" r="14" fill="#FFFFFF" />
+											<text
+												x="24"
+												y="26"
+												font-size="22"
+												font-family="Arial"
+												font-weight="bold"
+												fill="#228B22"
+												text-anchor="middle"
+											>
+												{{ index + 1 }}
+											</text>
+										</g>
+									</svg>
 								</div>
 								<span class="text-gray-800 text-sm flex-grow truncate">{{
 									stop.name
@@ -554,9 +577,9 @@ const updateMapMarkers = newStops => {
 				url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
       <svg width="32" height="32" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
         <g fill="none">
-          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#dd4b3e"/>
+          <path d="M24 0C12 0 4 10 4 18.5 4 27 24 48 24 48s20-21 20-29.5C44 10 36 0 24 0z" fill="#228B22"/>
           <circle cx="24" cy="18" r="14" fill="#FFFFFF"/>
-          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#dd4b3e" text-anchor="middle">${
+          <text x="24" y="26" font-size="22" font-family="Arial" font-weight="bold" fill="#228B22" text-anchor="middle">${
 				index + 1
 			}</text>
         </g>
@@ -583,7 +606,7 @@ const getAutocompletePredictions = () => {
 		predictions.value = [];
 		return;
 	}
-	debounceTimer = setTimeout(async () => {
+	deounceTimer = setTimeout(async () => {
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
 			const data = await response.json();

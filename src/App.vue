@@ -1086,7 +1086,7 @@ const copyRouteLink = async () => {
 	}
 };
 
-// Share route via email
+// Share route via email - updated to open in a new tab
 const shareViaEmail = () => {
 	const subject = encodeURIComponent(
 		`Check out this route: ${currentRouteName.value || 'My Route'}`
@@ -1098,7 +1098,21 @@ const shareViaEmail = () => {
 		`I've created a route with the following stops:%0D%0A%0D%0A${routeStopsText}%0D%0A%0D%0AOpen the route here: ${generateShareableUrl()}`
 	);
 
-	window.location.href = `mailto:?subject=${subject}&body=${body}`;
+	const mailtoUrl = `mailto:?subject=${subject}&body=${body}`;
+
+	// Try to open in a new tab/window to prevent disrupting the current app
+	const newWindow = window.open(mailtoUrl, '_blank');
+
+	// If popup was blocked or failed, fall back to current window
+	if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+		// Fallback - try to open in current window
+		try {
+			window.location.href = mailtoUrl;
+		} catch (e) {
+			// Show error message if even the fallback fails
+			alert('Could not open your email client. Please try copying the link instead.');
+		}
+	}
 };
 
 // Look for route in URL parameter when app loads

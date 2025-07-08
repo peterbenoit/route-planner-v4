@@ -235,10 +235,35 @@
 									Load Route
 								</button>
 								<span
-									v-if="stops.length >= 2 || savedRoutes.length > 0"
+									v-if="
+										(savedRoutes.length > 0 || stops.length >= 2) &&
+										stops.length >= 1
+									"
 									class="text-gray-300"
 									>|</span
 								>
+								<button
+									v-if="stops.length >= 2"
+									@click="showShareModal = true"
+									class="flex items-center gap-1 text-blue-500 hover:underline"
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										class="h-3.5 w-3.5"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+										/>
+									</svg>
+									Share Route
+								</button>
+								<span v-if="stops.length >= 1" class="text-gray-300">|</span>
 								<button
 									@click="clearAll()"
 									class="flex items-center gap-1 text-red-500 hover:underline"
@@ -293,7 +318,7 @@
 											<div
 												class="px-3 py-1 text-xs font-medium text-gray-500"
 											>
-												ROUTE OPTIONS
+												OPTIONS
 											</div>
 										</div>
 										<button
@@ -343,6 +368,30 @@
 												/>
 											</svg>
 											Load Route
+										</button>
+										<button
+											v-if="stops.length >= 2"
+											@click="
+												showShareModal = true;
+												showMobileMenu = false;
+											"
+											class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2"
+										>
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												class="h-4 w-4"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke="currentColor"
+											>
+												<path
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													stroke-width="2"
+													d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+												/>
+											</svg>
+											Share Route
 										</button>
 										<button
 											@click="
@@ -549,6 +598,113 @@
 			</div>
 		</div>
 
+		<!-- Share Route Modal -->
+		<div
+			v-if="showShareModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Share Route</h3>
+				<p class="text-sm text-gray-600 mb-4">
+					Choose how you'd like to share your current route:
+				</p>
+
+				<div class="grid grid-cols-1 gap-3 mb-5">
+					<button
+						@click="copyRouteLink"
+						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
+					>
+						<div
+							class="h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-5 w-5 text-blue-600"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
+								/>
+							</svg>
+						</div>
+						<div class="text-left">
+							<div class="font-medium text-gray-800">Copy Link</div>
+							<div class="text-xs text-gray-500">
+								Copy a shareable link to your clipboard
+							</div>
+						</div>
+						<div v-if="copySuccess" class="ml-auto text-green-500 text-sm">Copied!</div>
+					</button>
+
+					<button
+						@click="shareViaEmail"
+						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
+					>
+						<div
+							class="h-10 w-10 bg-red-100 rounded-full flex items-center justify-center"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-5 w-5 text-red-600"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+								/>
+							</svg>
+						</div>
+						<div class="text-left">
+							<div class="font-medium text-gray-800">Email</div>
+							<div class="text-xs text-gray-500">Share your route via email</div>
+						</div>
+					</button>
+
+					<button
+						@click="openInGoogleMaps"
+						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
+					>
+						<div
+							class="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-5 w-5 text-green-600"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+							>
+								<path
+									d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+								/>
+							</svg>
+						</div>
+						<div class="text-left">
+							<div class="font-medium text-gray-800">Google Maps</div>
+							<div class="text-xs text-gray-500">Open route in Google Maps</div>
+						</div>
+					</button>
+				</div>
+
+				<div class="flex justify-end">
+					<button
+						@click="showShareModal = false"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+
 		<!-- Sticky Bottom Action Panel -->
 		<div
 			v-if="stops.length > 0"
@@ -612,6 +768,8 @@ const savedRoutes = ref([]);
 let debounceTimer = null;
 
 const showMobileMenu = ref(false);
+const showShareModal = ref(false);
+const copySuccess = ref(false);
 
 const map = ref(null);
 const mapContainer = ref(null);
@@ -891,6 +1049,92 @@ const initMap = async () => {
 	}
 };
 
+const generateShareableUrl = () => {
+	// Create a compressed version of the route data
+	const routeData = {
+		stops: stops.value.map(stop => ({
+			name: stop.name,
+			lat: stop.location.lat,
+			lng: stop.location.lng,
+		})),
+		name: currentRouteName.value || 'Shared Route',
+	};
+
+	// Convert to Base64 to make it URL-friendly
+	const encodedData = btoa(JSON.stringify(routeData));
+
+	// Generate the URL with the route data as a parameter
+	const url = new URL(window.location.href);
+	url.searchParams.set('route', encodedData);
+
+	return url.toString();
+};
+
+// Copy the route link to clipboard
+const copyRouteLink = async () => {
+	const shareableUrl = generateShareableUrl();
+
+	try {
+		await navigator.clipboard.writeText(shareableUrl);
+		copySuccess.value = true;
+		setTimeout(() => {
+			copySuccess.value = false;
+		}, 2000);
+	} catch (err) {
+		alert('Failed to copy link to clipboard');
+		console.error('Failed to copy: ', err);
+	}
+};
+
+// Share route via email
+const shareViaEmail = () => {
+	const subject = encodeURIComponent(
+		`Check out this route: ${currentRouteName.value || 'My Route'}`
+	);
+	const routeStopsText = stops.value
+		.map((stop, index) => `${index + 1}. ${stop.name}`)
+		.join('%0D%0A');
+	const body = encodeURIComponent(
+		`I've created a route with the following stops:%0D%0A%0D%0A${routeStopsText}%0D%0A%0D%0AOpen the route here: ${generateShareableUrl()}`
+	);
+
+	window.location.href = `mailto:?subject=${subject}&body=${body}`;
+};
+
+// Look for route in URL parameter when app loads
+const loadRouteFromUrl = () => {
+	const urlParams = new URLSearchParams(window.location.search);
+	const routeParam = urlParams.get('route');
+
+	if (routeParam) {
+		try {
+			const routeData = JSON.parse(atob(routeParam));
+
+			if (routeData.stops && Array.isArray(routeData.stops)) {
+				// Convert the simplified stops back to the full format
+				stops.value = routeData.stops.map(stop => ({
+					name: stop.name,
+					location: {
+						lat: stop.lat,
+						lng: stop.lng,
+					},
+				}));
+
+				if (routeData.name) {
+					currentRouteName.value = routeData.name;
+				}
+
+				// Clear the URL parameter after loading
+				const url = new URL(window.location.href);
+				url.searchParams.delete('route');
+				window.history.replaceState({}, document.title, url);
+			}
+		} catch (error) {
+			console.error('Failed to load route from URL', error);
+		}
+	}
+};
+
 onMounted(() => {
 	loadSavedRoutes();
 	const savedStops = localStorage.getItem('savedStops');
@@ -905,6 +1149,10 @@ onMounted(() => {
 			localStorage.removeItem('savedStops');
 		}
 	}
+
+	// Check for shared route in URL
+	loadRouteFromUrl();
+
 	initMap();
 });
 

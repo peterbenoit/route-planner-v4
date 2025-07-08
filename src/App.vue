@@ -228,13 +228,29 @@
 						:animation="200"
 						ghost-class="opacity-50"
 						drag-class="dragging"
-						handle=".drag-handle"
 						:forceFallback="true"
 					>
 						<template #item="{ element: stop, index }">
 							<li
-								class="group flex items-center py-3 pr-3 pl-1 border border-gray-200 rounded-md bg-white hover:bg-gray-50 transition-colors"
+								class="relative group flex items-center py-3 pr-3 pl-1 border border-gray-50 rounded-md bg-white hover:bg-gray-50 transition-colors"
 							>
+								<!-- Connector SVG for all but last stop -->
+								<div
+									v-if="index < stops.length - 1"
+									class="absolute left-[21px] top-1/2 z-10"
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="30"
+										height="58"
+										viewBox="0 0 256 256"
+										fill="darkgray"
+									>
+										<path
+											d="M118 60a10 10 0 1 1 10 10a10 10 0 0 1-10-10m10 58a10 10 0 1 0 10 10a10 10 0 0 0-10-10m0 68a10 10 0 1 0 10 10a10 10 0 0 0-10-10"
+										/>
+									</svg>
+								</div>
 								<div
 									class="flex items-center mr-1 text-gray-400 drag-handle opacity-0 group-hover:opacity-100 transition-opacity"
 								>

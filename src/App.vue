@@ -178,46 +178,99 @@
 			<div v-if="stops.length" class="p-3 pt-0">
 				<div class="bg-white pt-6 p-3">
 					<div class="flex items-center justify-between mb-3">
-						<h2 class="text-xl font-bold text-gray-800 mb-3">
+						<h2
+							class="text-xl font-bold text-gray-800 mb-3 truncate max-w-[60%]"
+							:title="currentRouteName"
+						>
 							{{ currentRouteName || 'Waypoints' }}
 						</h2>
-						<div class="flex items-center space-x-2 text-xs text-gray-500">
-							<button
-								v-if="stops.length >= 2"
-								@click="showSaveModal = true"
-								class="text-blue-500 hover:underline"
-							>
-								Save Route
-							</button>
-							<span
-								v-if="stops.length >= 2 && savedRoutes.length > 0"
-								class="text-gray-300"
-								>|</span
-							>
-							<button
-								v-if="savedRoutes.length > 0"
-								@click="showLoadModal = true"
-								class="text-blue-500 hover:underline"
-							>
-								Load Route
-							</button>
-							<span
-								v-if="stops.length >= 2 || savedRoutes.length > 0"
-								class="text-gray-300"
-								>|</span
-							>
-							<!-- <div class="flex items-center ">
-								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
-									viewBox="0 0 24 24" stroke="currentColor">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-										d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-								</svg>
-								<span>Drag to reorder</span>
+						<div class="relative text-xs text-gray-500">
+							<div class="hidden sm:flex items-center space-x-2">
+								<button
+									v-if="stops.length >= 2"
+									@click="showSaveModal = true"
+									class="text-blue-500 hover:underline"
+								>
+									Save Route
+								</button>
+								<span
+									v-if="stops.length >= 2 && savedRoutes.length > 0"
+									class="text-gray-300"
+									>|</span
+								>
+								<button
+									v-if="savedRoutes.length > 0"
+									@click="showLoadModal = true"
+									class="text-blue-500 hover:underline"
+								>
+									Load Route
+								</button>
+								<span
+									v-if="stops.length >= 2 || savedRoutes.length > 0"
+									class="text-gray-300"
+									>|</span
+								>
+								<button @click="clearAll()" class="text-red-500 hover:underline">
+									Clear All
+								</button>
 							</div>
-							<span class="text-gray-300">|</span> -->
-							<button @click="clearAll()" class="text-red-500 hover:underline">
-								Clear All
-							</button>
+							<div class="sm:hidden">
+								<button
+									@click="showMobileMenu = !showMobileMenu"
+									class="text-gray-400 hover:text-gray-600 transition-opacity"
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+									>
+										<path
+											fill="currentColor"
+											d="M12 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2"
+										/>
+									</svg>
+								</button>
+								<div
+									v-if="showMobileMenu"
+									class="absolute inset-0 z-10"
+									@click.self="showMobileMenu = false"
+								>
+									<div
+										class="absolute bg-white border border-gray-200 rounded-md shadow-md mt-1 top-5 right-0 z-20 p-2 space-y-1 w-32"
+									>
+										<button
+											v-if="stops.length >= 2"
+											@click="
+												showSaveModal = true;
+												showMobileMenu = false;
+											"
+											class="w-full text-left text-blue-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+										>
+											Save Route
+										</button>
+										<button
+											v-if="savedRoutes.length > 0"
+											@click="
+												showLoadModal = true;
+												showMobileMenu = false;
+											"
+											class="w-full text-left text-blue-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+										>
+											Load Route
+										</button>
+										<button
+											@click="
+												clearAll();
+												showMobileMenu = false;
+											"
+											class="w-full text-left text-red-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+										>
+											Clear All
+										</button>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 					<draggable
@@ -456,6 +509,8 @@ const showLoadModal = ref(false);
 const saveRouteName = ref('');
 const savedRoutes = ref([]);
 let debounceTimer = null;
+
+const showMobileMenu = ref(false);
 
 const map = ref(null);
 const mapContainer = ref(null);

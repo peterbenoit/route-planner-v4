@@ -12,6 +12,7 @@
 					<input
 						v-model="searchQuery"
 						@input="getAutocompletePredictions"
+						ref="searchInput"
 						type="text"
 						name="search"
 						placeholder="Search Route Locations"
@@ -571,6 +572,7 @@ const map = ref(null);
 const mapContainer = ref(null);
 const markers = [];
 const saveRouteInput = ref(null);
+const searchInput = ref(null);
 
 const removeStop = index => {
 	stops.value.splice(index, 1);
@@ -754,6 +756,10 @@ const selectPlace = async placeId => {
 			});
 			searchQuery.value = '';
 			predictions.value = [];
+
+			// Return focus to search input after adding a location
+			await nextTick();
+			searchInput.value.focus();
 		}
 	} catch (error) {
 		console.error('Error fetching place details:', error);

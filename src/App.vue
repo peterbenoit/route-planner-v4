@@ -670,7 +670,7 @@
 					</button>
 
 					<button
-						@click="openInGoogleMaps"
+						@click="openGoogleMaps"
 						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
 					>
 						<div

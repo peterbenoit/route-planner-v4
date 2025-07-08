@@ -597,7 +597,7 @@ const getAutocompletePredictions = () => {
 		predictions.value = [];
 		return;
 	}
-	deounceTimer = setTimeout(async () => {
+	debounceTimer = setTimeout(async () => {
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
 			const data = await response.json();

@@ -376,8 +376,10 @@
 				<h3 class="text-lg font-medium text-gray-800 mb-4">Save Route</h3>
 				<input
 					v-model="saveRouteName"
+					ref="saveRouteInput"
 					type="text"
-					placeholder="Enter route name"
+					placeholder="Enter a name for your route"
+					maxlength="50"
 					class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
 					@keyup.enter="saveRoute"
 				/>
@@ -496,7 +498,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch, nextTick } from 'vue';
 import draggable from 'vuedraggable';
 import { Loader } from '@googlemaps/js-api-loader';
 
@@ -515,6 +517,7 @@ const showMobileMenu = ref(false);
 const map = ref(null);
 const mapContainer = ref(null);
 const markers = [];
+const saveRouteInput = ref(null);
 
 const removeStop = index => {
 	stops.value.splice(index, 1);
@@ -668,7 +671,7 @@ const getAutocompletePredictions = () => {
 		predictions.value = [];
 		return;
 	}
-	debounceTimer = setTimeout(async () => {
+	deounceTimer = setTimeout(async () => {
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
 			const data = await response.json();
@@ -815,4 +818,12 @@ watch(
 	},
 	{ deep: true }
 );
+
+// Add watcher for showSaveModal
+watch(showSaveModal, async newVal => {
+	if (newVal) {
+		await nextTick();
+		saveRouteInput.value.focus();
+	}
+});
 </script>

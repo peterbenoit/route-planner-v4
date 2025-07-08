@@ -724,7 +724,8 @@ const getAutocompletePredictions = () => {
 		predictions.value = [];
 		return;
 	}
-	deounceTimer = setTimeout(async () => {
+	// -- START: DO NOT CHANGE THIS
+	debounceTimer = setTimeout(async () => {
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
 			const data = await response.json();
@@ -735,6 +736,7 @@ const getAutocompletePredictions = () => {
 			console.error('Error fetching autocomplete predictions:', error);
 		}
 	}, 300);
+	// -- STOP: DO NOT CHANGE THIS
 };
 
 const selectPlace = async placeId => {

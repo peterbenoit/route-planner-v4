@@ -27,10 +27,39 @@ li:active {
 	transition: background-color 0.15s ease;
 }
 
-/* Custom scrollbar for iOS feel */
+/* Custom scrollbar - thin but visible */
 ::-webkit-scrollbar {
-	width: 0px;
-	background: transparent;
+	width: 4px;
+	/* slightly wider for visibility */
+	height: 4px;
+	/* for horizontal scrollbars */
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(0, 0, 0, 0.03);
+	/* very subtle track */
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(0, 0, 0, 0.2);
+	/* visible but not too prominent */
+	border-radius: 10px;
+	transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(0, 0, 0, 0.3);
+	/* darker on hover */
+}
+
+/* Ensure scrollbars are always visible on scrollable elements */
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar,
+.max-h-64::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+	display: block;
 }
 
 /* Map controls iOS style */

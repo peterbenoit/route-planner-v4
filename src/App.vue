@@ -514,7 +514,7 @@
 					<div
 						v-for="route in savedRoutes"
 						:key="route.id"
-						class="flex items-center justify-between p-3 border border-gray-200 rounded-md hover:bg-gray-50"
+						class="flex items-center justify-between p-3 border border-gray-200 rounded-md mr-2"
 					>
 						<div class="flex-grow">
 							<div class="font-medium text-gray-800">{{ route.name }}</div>

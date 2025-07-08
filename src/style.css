@@ -62,3 +62,19 @@ li:active {
 	-moz-user-select: none !important;
 	-ms-user-select: none !important;
 }
+
+li[data-draggable] {
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+}
+
+li[data-draggable]:active {
+	cursor: grabbing;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+}

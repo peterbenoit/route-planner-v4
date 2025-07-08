@@ -1070,12 +1070,10 @@ const generateShareableUrl = () => {
 	return url.toString();
 };
 
-// Copy the route link to clipboard
+// Copy the route link to clipboard (uses short URL)
 const copyRouteLink = async () => {
-	const shareableUrl = generateShareableUrl();
-
 	try {
-		await navigator.clipboard.writeText(shareableUrl);
+		await copyToClipboard();
 		copySuccess.value = true;
 		setTimeout(() => {
 			copySuccess.value = false;
@@ -1086,8 +1084,25 @@ const copyRouteLink = async () => {
 	}
 };
 
-// Share route via Gmail - open Gmail compose in new tab
-const shareViaGmail = () => {
+const getShortUrl = async longUrl => {
+	const response = await fetch('https://smawl.vercel.app/api/shorten', {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({ url: longUrl }),
+	});
+	const data = await response.json();
+	return data.shortUrl || longUrl;
+};
+
+const copyToClipboard = async () => {
+	const longUrl = generateShareableUrl();
+	const shortUrl = await getShortUrl(longUrl);
+	await navigator.clipboard.writeText(shortUrl);
+};
+
+const shareViaGmail = async () => {
 	const subject = encodeURIComponent(
 		`Check out this route: ${currentRouteName.value || 'My Route'}`
 	);
@@ -1096,8 +1111,11 @@ const shareViaGmail = () => {
 		.map((stop, index) => `${index + 1}. ${stop.name}`)
 		.join('\n');
 
+	const longUrl = generateShareableUrl();
+	const shortUrl = await getShortUrl(longUrl);
+
 	const body = encodeURIComponent(
-		`I've created a route with the following stops:\n\n${routeStopsText}\n\n-----\nOpen the route:\n${generateShareableUrl()}`
+		`I've created a route with the following stops:\n\n${routeStopsText}\n\n-----\nOpen the route:\n${shortUrl}`
 	);
 
 	const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;

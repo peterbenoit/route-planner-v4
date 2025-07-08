@@ -642,7 +642,7 @@
 					</button>
 
 					<button
-						@click="shareViaEmail"
+						@click="shareViaGmail"
 						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
 					>
 						<div
@@ -664,8 +664,8 @@
 							</svg>
 						</div>
 						<div class="text-left">
-							<div class="font-medium text-gray-800">Email</div>
-							<div class="text-xs text-gray-500">Share your route via email</div>
+							<div class="font-medium text-gray-800">Gmail</div>
+							<div class="text-xs text-gray-500">Share your route via Gmail</div>
 						</div>
 					</button>
 
@@ -1086,33 +1086,22 @@ const copyRouteLink = async () => {
 	}
 };
 
-// Share route via email - updated to open in a new tab
-const shareViaEmail = () => {
+// Share route via Gmail - open Gmail compose in new tab
+const shareViaGmail = () => {
 	const subject = encodeURIComponent(
 		`Check out this route: ${currentRouteName.value || 'My Route'}`
 	);
+
 	const routeStopsText = stops.value
 		.map((stop, index) => `${index + 1}. ${stop.name}`)
-		.join('%0D%0A');
+		.join('\n');
+
 	const body = encodeURIComponent(
-		`I've created a route with the following stops:%0D%0A%0D%0A${routeStopsText}%0D%0A%0D%0AOpen the route here: ${generateShareableUrl()}`
+		`I've created a route with the following stops:\n\n${routeStopsText}\n\n-----\nOpen the route:\n${generateShareableUrl()}`
 	);
 
-	const mailtoUrl = `mailto:?subject=${subject}&body=${body}`;
-
-	// Try to open in a new tab/window to prevent disrupting the current app
-	const newWindow = window.open(mailtoUrl, '_blank');
-
-	// If popup was blocked or failed, fall back to current window
-	if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-		// Fallback - try to open in current window
-		try {
-			window.location.href = mailtoUrl;
-		} catch (e) {
-			// Show error message if even the fallback fails
-			alert('Could not open your email client. Please try copying the link instead.');
-		}
-	}
+	const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;
+	window.open(gmailUrl, '_blank');
 };
 
 // Look for route in URL parameter when app loads

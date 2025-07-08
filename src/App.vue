@@ -506,7 +506,7 @@
 			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
 		>
 			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-				<h3 class="text-lg font-medium text-gray-800 mb-4">Load Route</h3>
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Saved Routes</h3>
 				<div v-if="savedRoutes.length === 0" class="text-gray-500 text-center py-4">
 					No saved routes found
 				</div>
@@ -538,7 +538,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="flex justify-end mt-4">
+				<div class="flex justify-end mt-3">
 					<button
 						@click="showLoadModal = false"
 						class="px-4 py-2 text-gray-600 hover:text-gray-800"

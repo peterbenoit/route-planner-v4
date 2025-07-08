@@ -214,10 +214,10 @@
 									Clear All
 								</button>
 							</div>
-							<div class="sm:hidden">
+							<div class="sm:hidden relative">
 								<button
-									@click="showMobileMenu = !showMobileMenu"
-									class="text-gray-400 hover:text-gray-600 transition-opacity"
+									@click.stop="showMobileMenu = !showMobileMenu"
+									class="text-gray-400 hover:text-gray-600 transition-opacity p-1 rounded-full hover:bg-gray-100"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -231,22 +231,47 @@
 										/>
 									</svg>
 								</button>
-								<div
-									v-if="showMobileMenu"
-									class="absolute inset-0 z-10"
-									@click.self="showMobileMenu = false"
-								>
+								<transition name="fade">
 									<div
-										class="absolute bg-white border border-gray-200 rounded-md shadow-md mt-1 top-5 right-0 z-20 p-2 space-y-1 w-32"
+										v-if="showMobileMenu"
+										class="fixed inset-0 z-10"
+										@click="showMobileMenu = false"
+									></div>
+								</transition>
+								<transition name="menu-scale">
+									<div
+										v-if="showMobileMenu"
+										class="absolute bg-white border border-gray-200 rounded-lg shadow-lg mt-1 top-full right-0 z-20 p-2 w-40"
 									>
+										<div class="py-1 border-b border-gray-100 mb-1">
+											<div
+												class="px-3 py-1 text-xs font-medium text-gray-500"
+											>
+												ROUTE OPTIONS
+											</div>
+										</div>
 										<button
 											v-if="stops.length >= 2"
 											@click="
 												showSaveModal = true;
 												showMobileMenu = false;
 											"
-											class="w-full text-left text-blue-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+											class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2"
 										>
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												class="h-4 w-4"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke="currentColor"
+											>
+												<path
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													stroke-width="2"
+													d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
+												/>
+											</svg>
 											Save Route
 										</button>
 										<button
@@ -255,8 +280,22 @@
 												showLoadModal = true;
 												showMobileMenu = false;
 											"
-											class="w-full text-left text-blue-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+											class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2"
 										>
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												class="h-4 w-4"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke="currentColor"
+											>
+												<path
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													stroke-width="2"
+													d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+												/>
+											</svg>
 											Load Route
 										</button>
 										<button
@@ -264,12 +303,26 @@
 												clearAll();
 												showMobileMenu = false;
 											"
-											class="w-full text-left text-red-500 hover:bg-blue-50 px-3 py-2 rounded transition-colors block"
+											class="w-full flex items-center text-left text-red-600 hover:bg-red-50 px-3 py-2 rounded transition-colors gap-2"
 										>
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												class="h-4 w-4"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke="currentColor"
+											>
+												<path
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													stroke-width="2"
+													d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+												/>
+											</svg>
 											Clear All
 										</button>
 									</div>
-								</div>
+								</transition>
 							</div>
 						</div>
 					</div>
@@ -290,7 +343,7 @@
 								<!-- Connector SVG for all but last stop -->
 								<div
 									v-if="index < stops.length - 1"
-									class="absolute left-[21px] top-1/2 z-10"
+									class="absolute left-[21px] top-1/2 z-10 connector opacity-1"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"

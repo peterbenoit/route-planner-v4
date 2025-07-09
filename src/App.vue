@@ -817,6 +817,34 @@
 			</div>
 		</div>
 
+		<!-- Confirm Clear All Modal -->
+		<div
+			v-if="showConfirmClearModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Clear All Waypoints?</h3>
+				<p class="text-sm text-gray-600 mb-6">
+					This will remove all waypoints from the current route. Please be sure to save
+					this route first if you want to keep them.
+				</p>
+				<div class="flex gap-3 justify-end">
+					<button
+						@click="showConfirmClearModal = false"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Cancel
+					</button>
+					<button
+						@click="confirmClearAll"
+						class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+					>
+						Clear All
+					</button>
+				</div>
+			</div>
+		</div>
+
 		<!-- Sticky Bottom Action Panel -->
 		<div
 			v-if="stops.length > 0"
@@ -902,6 +930,7 @@ const copySuccess = ref(false);
 
 const showConfirmDeleteModal = ref(false);
 const routeToDeleteId = ref(null);
+const showConfirmClearModal = ref(false);
 
 const map = ref(null);
 const mapContainer = ref(null);
@@ -980,8 +1009,13 @@ const formatDate = dateString => {
 };
 
 const clearAll = () => {
+	showConfirmClearModal.value = true;
+};
+
+const confirmClearAll = () => {
 	stops.value = [];
 	currentRouteName.value = '';
+	showConfirmClearModal.value = false;
 };
 
 // Backup: open Google Maps with lat/lon coordinates

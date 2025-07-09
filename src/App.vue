@@ -737,7 +737,7 @@
 								Copy a shareable link to your clipboard
 							</div>
 						</div>
-						<div v-if="copySuccess" class="ml-auto text-green-500 text-sm">Copied!</div>
+						<!-- <div v-if="copySuccess" class="ml-auto text-green-500 text-sm">Copied!</div> -->
 					</button>
 
 					<button
@@ -1003,6 +1003,7 @@
 import { ref, onMounted, watch, nextTick } from 'vue';
 import draggable from 'vuedraggable';
 import { Loader } from '@googlemaps/js-api-loader';
+import confetti from 'canvas-confetti';
 
 const stops = ref([]);
 const searchQuery = ref('');
@@ -1032,9 +1033,21 @@ const toastMessage = ref('');
 
 const showToast = message => {
 	toastMessage.value = message;
+
+	// 🎉 celebrate
+	celebrate();
+
 	setTimeout(() => {
 		toastMessage.value = '';
 	}, 2500);
+};
+
+const celebrate = () => {
+	confetti({
+		particleCount: 80,
+		spread: 60,
+		origin: { y: 0.6 },
+	});
 };
 
 const removeStop = index => {

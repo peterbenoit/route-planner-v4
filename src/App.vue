@@ -1204,6 +1204,63 @@ const shareViaGmail = async () => {
 	window.open(gmailUrl, '_blank');
 };
 
+const shareViaFacebook = async () => {
+	try {
+		const longUrl = generateShareableUrl();
+		const shortUrl = await getShortUrl(longUrl);
+
+		const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shortUrl)}`;
+		window.open(facebookUrl, '_blank');
+	} catch (error) {
+		console.error('Failed to share via Facebook:', error);
+	}
+};
+
+// const shareViaTwitter = async () => {
+// 	try {
+// 		const routeName = currentRouteName.value || 'My Route';
+// 		const stopCount = stops.value.length;
+// 		const text = encodeURIComponent(
+// 			`Plan your next adventure with this custom ${stopCount}-stop route: "${routeName}" via RouteGuide 🚐🗺️`
+// 		);
+
+// 		const longUrl = generateShareableUrl();
+// 		const shortUrl = await getShortUrl(longUrl);
+
+// 		const twitterUrl = `https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(shortUrl)}`;
+// 		window.open(twitterUrl, '_blank');
+// 	} catch (error) {
+// 		console.error('Failed to share via Twitter:', error);
+// 	}
+// };
+
+const shareViaTwitter = async () => {
+	try {
+		const routeName = currentRouteName.value || 'My Route';
+		const stopCount = stops.value.length;
+
+		const longUrl = generateShareableUrl();
+		const shortUrl = await getShortUrl(longUrl);
+
+		let stopsList = stops.value
+			.map(stop => stop.name.trim())
+			.filter(Boolean)
+			.join(' → ');
+
+		// Truncate if too long
+		const baseText = `Planned a ${stopCount}-stop trip on RouteGuide: "${routeName}".`;
+		const routeText = stopsList.length > 120 ? stopsList.slice(0, 117) + '…' : stopsList;
+
+		const tweet = `${baseText}\n\nStops: ${routeText}\n\n${shortUrl}`;
+		const tweetEncoded = encodeURIComponent(tweet);
+
+		const twitterUrl = `https://twitter.com/intent/tweet?text=${tweetEncoded}`;
+		window.open(twitterUrl, '_blank');
+	} catch (error) {
+		console.error('Failed to share via Twitter:', error);
+	}
+};
+
 // Look for route in URL parameter when app loads
 const loadRouteFromUrl = () => {
 	const urlParams = new URLSearchParams(window.location.search);

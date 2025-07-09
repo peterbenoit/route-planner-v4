@@ -1098,7 +1098,7 @@ const saveRoute = () => {
 
 const loadRoute = route => {
 	stops.value = [...route.stops];
-	currentRouteName.value = route.name;
+	currentRouteName.value = route.name || '';
 	showLoadModal.value = false;
 };
 
@@ -1128,6 +1128,7 @@ const confirmClearAll = () => {
 	stops.value = [];
 	currentRouteName.value = '';
 	showConfirmClearModal.value = false;
+	localStorage.removeItem('currentRoute');
 };
 
 // Backup: open Google Maps with lat/lon coordinates
@@ -1549,16 +1550,17 @@ const loadRouteFromUrl = () => {
 
 onMounted(() => {
 	loadSavedRoutes();
-	const savedStops = localStorage.getItem('savedStops');
-	if (savedStops) {
+	const savedRoute = localStorage.getItem('currentRoute');
+	if (savedRoute) {
 		try {
-			const parsedStops = JSON.parse(savedStops);
-			if (Array.isArray(parsedStops)) {
-				stops.value = parsedStops;
+			const parsedRoute = JSON.parse(savedRoute);
+			if (parsedRoute.stops && Array.isArray(parsedRoute.stops)) {
+				stops.value = parsedRoute.stops;
+				currentRouteName.value = parsedRoute.name || '';
 			}
 		} catch (e) {
-			console.error('Error loading saved stops:', e);
-			localStorage.removeItem('savedStops');
+			console.error('Error loading saved route:', e);
+			localStorage.removeItem('currentRoute');
 		}
 	}
 
@@ -1571,11 +1573,18 @@ onMounted(() => {
 watch(
 	stops,
 	newStops => {
-		localStorage.setItem('savedStops', JSON.stringify(newStops));
+		localStorage.setItem(
+			'currentRoute',
+			JSON.stringify({ stops: newStops, name: currentRouteName.value })
+		);
 		updateMapMarkers(newStops);
 	},
 	{ deep: true }
 );
+
+watch(currentRouteName, newName => {
+	localStorage.setItem('currentRoute', JSON.stringify({ stops: stops.value, name: newName }));
+});
 
 watch(
 	savedRoutes,

@@ -1,5 +1,5 @@
 <template>
-	<div class="bottom-drawer" :style="drawerStyle" @click.self="toggle">
+	<div class="bottom-drawer" :style="drawerStyle" @click.self="open">
 		<div
 			class="handle"
 			@click="toggle"
@@ -57,36 +57,34 @@ const close = () => (drawerState.value = 'closed');
 
 defineExpose({ toggle, open, close });
 
-let startY = 0;
-let currentY = 0;
-let dragging = false;
+// let startY = 0;
+// let currentY = 0;
+// let dragging = false;
 
 const onDragStart = event => {
-	event.preventDefault();
-	event.stopPropagation();
-	dragging = true;
-	startY = event.touches ? event.touches[0].clientY : event.clientY;
+	// event.preventDefault();
+	// event.stopPropagation();
+	// dragging = true;
+	// startY = event.touches ? event.touches[0].clientY : event.clientY;
 };
 
 const onDragMove = event => {
-	if (!dragging) return;
-	currentY = event.touches ? event.touches[0].clientY : event.clientY;
-	const deltaY = currentY - startY;
-	if (deltaY > 0) {
-		// We can optionally show drag effect here, but drawerStyle is computed from drawerState,
-		// so for simplicity, no inline drag transform is applied.
-	}
+	// if (!dragging) return;
+	// currentY = event.touches ? event.touches[0].clientY : event.clientY;
+	// const deltaY = currentY - startY;
+	// if (deltaY > 0) {
+	// 	// We can optionally show drag effect here, but drawerStyle is computed from drawerState,
+	// 	// so for simplicity, no inline drag transform is applied.
+	// }
 };
 
 const onDragEnd = () => {
-	if (!dragging) return;
-	const deltaY = currentY - startY;
-
-	if (deltaY > 100) drawerState.value = 'closed';
-	else if (deltaY > 40) drawerState.value = 'peek';
-	else drawerState.value = 'open';
-
-	dragging = false;
+	// if (!dragging) return;
+	// const deltaY = currentY - startY;
+	// if (deltaY > 100) drawerState.value = 'closed';
+	// else if (deltaY > 40) drawerState.value = 'peek';
+	// else drawerState.value = 'open';
+	// dragging = false;
 };
 </script>
 
@@ -112,7 +110,7 @@ const onDragEnd = () => {
 	background: #ccc;
 	border-radius: 2.5px;
 	margin: 10px auto;
-	cursor: grab;
+	cursor: pointer;
 	touch-action: none;
 	user-select: none;
 }

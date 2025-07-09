@@ -1111,7 +1111,12 @@ const updateMapMarkers = newStops => {
 	});
 
 	if (newStops.length > 1) {
-		map.value.fitBounds(bounds);
+		map.value.fitBounds(bounds, {
+			top: 80,
+			bottom: 20,
+			left: 20,
+			right: 20,
+		});
 	} else {
 		map.value.setCenter(newStops[0].location);
 		map.value.setZoom(12);

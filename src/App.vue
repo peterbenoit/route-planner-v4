@@ -1298,13 +1298,14 @@ const generateShareableUrl = () => {
 // Copy the route link to clipboard (uses short URL)
 const copyRouteLink = async () => {
 	try {
-		await copyToClipboard();
+		const longUrl = generateShareableUrl();
+		const shortUrl = await getShortUrl(longUrl);
+		await copyToClipboard(`Check out the trip route I just made: ${shortUrl}`);
 		copySuccess.value = true;
 		setTimeout(() => {
 			copySuccess.value = false;
 		}, 2000);
 	} catch (err) {
-		alert('Failed to copy link to clipboard');
 		console.error('Failed to copy: ', err);
 	}
 };
@@ -1321,10 +1322,8 @@ const getShortUrl = async longUrl => {
 	return data.shortUrl || longUrl;
 };
 
-const copyToClipboard = async () => {
-	const longUrl = generateShareableUrl();
-	const shortUrl = await getShortUrl(longUrl);
-	await navigator.clipboard.writeText(shortUrl);
+const copyToClipboard = async text => {
+	await navigator.clipboard.writeText(text);
 };
 
 const shareViaGmail = async () => {

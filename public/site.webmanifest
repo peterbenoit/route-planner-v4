@@ -1,6 +1,6 @@
 {
-	"name": "Route Planner",
-	"short_name": "RoutePlanner",
+	"name": "Route Guide",
+	"short_name": "RouteGuide",
 	"description": "A simple route planning tool to map out multiple destinations",
 	"start_url": "/",
 	"display": "standalone",

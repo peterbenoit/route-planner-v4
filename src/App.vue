@@ -18,7 +18,7 @@
 						placeholder="Search Route Locations"
 						:class="`w-full py-3 pl-11 pr-9 text-base outline-none text-black border-0 shadow-md
 						${predictions.length ? 'rounded-t-lg rounded-b-none' : 'rounded-lg'}
-						bg-opacity-75 bg-white hover:bg-opacity-100 focus:bg-opacity-100 active:bg-opacity-100
+						bg-opacity-85 bg-white hover:bg-opacity-100 focus:bg-opacity-100 active:bg-opacity-100
 						transition-all duration-200`"
 					/>
 					<div
@@ -199,7 +199,7 @@
 							class="text-xl font-bold text-gray-800 mb-3 truncate max-w-[60%]"
 							:title="currentRouteName"
 						>
-							{{ currentRouteName || 'Waypoints' }}
+							{{ currentRouteName || 'Your Route' }}
 						</h2>
 						<div class="relative text-xs text-gray-500">
 							<div class="hidden sm:flex items-center space-x-2">

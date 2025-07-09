@@ -626,9 +626,9 @@
 			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
 		>
 			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-				<h3 class="text-lg font-medium text-gray-800 mb-4">Share Route</h3>
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Share Your Route</h3>
 				<p class="text-sm text-gray-600 mb-4">
-					Choose how you'd like to share your current route:
+					Share your route with friends and family via social media or other platforms:
 				</p>
 
 				<div class="grid grid-cols-1 gap-3 mb-5">
@@ -823,13 +823,49 @@
 					</button>
 				</div>
 
-				<div class="flex justify-end">
+				<div class="flex justify-between items-center mt-4">
+					<div>
+						<div class="flex items-center gap-2 relative">
+							<button
+								@click="copyPostText"
+								class="px-3 py-1 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition-colors"
+							>
+								Copy Post Text
+							</button>
+							<button type="button" class="relative group">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+								>
+									<path
+										fill="currentColor"
+										d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"
+									/>
+								</svg>
+								<div
+									class="absolute left-full text-left top-1/2 ml-2 -translate-y-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 min-w-[200px] z-10"
+								>
+									Selecting this will copy some basic information about the route
+									to your clipboard, including a sharable link.
+								</div>
+							</button>
+						</div>
+					</div>
 					<button
 						@click="showShareModal = false"
 						class="px-4 py-2 text-gray-600 hover:text-gray-800"
 					>
 						Close
 					</button>
+				</div>
+
+				<div>
+					<p class="text-xs text-gray-500 mt-4">
+						Note: Sharing via social media will open a new window/tab. Ensure pop-ups
+						are allowed.
+					</p>
 				</div>
 			</div>
 		</div>
@@ -1301,6 +1337,22 @@ const copyRouteLink = async () => {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
 		await copyToClipboard(`Check out the trip route I just made: ${shortUrl}`);
+		copySuccess.value = true;
+		setTimeout(() => {
+			copySuccess.value = false;
+		}, 2000);
+	} catch (err) {
+		console.error('Failed to copy: ', err);
+	}
+};
+
+const copyPostText = async () => {
+	try {
+		const longUrl = generateShareableUrl();
+		const shortUrl = await getShortUrl(longUrl);
+		await copyToClipboard(
+			`I just built a custom trip route with RouteGuide — a simple tool for planning multi-stop journeys across the US. \n\nAdd waypoints, reorder them, and get an optimized route in seconds.\n\nCheck out my route: ${shortUrl} 🚐`
+		);
 		copySuccess.value = true;
 		setTimeout(() => {
 			copySuccess.value = false;

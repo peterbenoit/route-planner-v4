@@ -110,9 +110,22 @@
 						>
 							<button
 								@click="showLoadModal = true"
-								class="text-blue-500 hover:underline"
+								class="text-blue-500 hover:underline flex items-center gap-1"
 							>
-								Load Saved Route
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									class="h-3.5 w-3.5"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+									/></svg
+								>Load Saved Route
 							</button>
 						</div>
 					</div>
@@ -141,7 +154,9 @@
 								</li>
 								<li>Use "Open in Google Maps" to view turn-by-turn directions</li>
 								<li>Save your routes with custom names for easy access later</li>
-								<li>Click "Clear All" to remove all waypoints and start over</li>
+								<li>
+									Click "Start new Route" to remove all waypoints and start over
+								</li>
 								<li>
 									Your current route is automatically saved and will persist
 									between visits
@@ -266,23 +281,26 @@
 								<span v-if="stops.length >= 1" class="text-gray-300">|</span>
 								<button
 									@click="clearAll()"
-									class="flex items-center gap-1 text-red-500 hover:underline"
+									class="flex items-center gap-1 text-green-600 hover:underline"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
-										class="h-3.5 w-3.5"
+										class="h-4 w-4 mb-1"
 										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
+										viewBox="0 0 100 100"
 									>
 										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+											fill="currentColor"
+											d="M21 32C9.459 32 0 41.43 0 52.94c0 4.46 1.424 8.605 3.835 12.012l14.603 25.244c2.045 2.672 3.405 2.165 5.106-.14l16.106-27.41c.325-.59.58-1.216.803-1.856A20.7 20.7 0 0 0 42 52.94C42 41.43 32.544 32 21 32m0 9.812c6.216 0 11.16 4.931 11.16 11.129S27.215 64.068 21 64.068S9.84 59.138 9.84 52.941S14.786 41.812 21 41.812"
+										/>
+										<path
+											fill="currentColor"
+											fill-rule="evenodd"
+											d="M88.209 37.412c-2.247.05-4.5.145-6.757.312l.348 5.532a126 126 0 0 1 6.513-.303zm-11.975.82c-3.47.431-6.97 1.045-10.43 2.032l1.303 5.361c3.144-.896 6.402-1.475 9.711-1.886zM60.623 42.12a24.5 24.5 0 0 0-3.004 1.583l-.004.005l-.006.002c-1.375.866-2.824 1.965-4.007 3.562c-.857 1.157-1.558 2.62-1.722 4.35l5.095.565c.038-.406.246-.942.62-1.446h.002v-.002c.603-.816 1.507-1.557 2.582-2.235l.004-.002a20 20 0 0 1 2.388-1.256zM58 54.655l-3.303 4.235c.783.716 1.604 1.266 2.397 1.726l.01.005l.01.006c2.632 1.497 5.346 2.342 7.862 3.144l1.446-5.318c-2.515-.802-4.886-1.576-6.918-2.73c-.582-.338-1.092-.691-1.504-1.068m13.335 5.294l-1.412 5.327l.668.208l.82.262c2.714.883 5.314 1.826 7.638 3.131l2.358-4.92c-2.81-1.579-5.727-2.611-8.538-3.525l-.008-.002l-.842-.269zm14.867 7.7l-3.623 3.92c.856.927 1.497 2.042 1.809 3.194l.002.006l.002.009c.372 1.345.373 2.927.082 4.525l5.024 1.072c.41-2.256.476-4.733-.198-7.178c-.587-2.162-1.707-4.04-3.098-5.548M82.72 82.643a12 12 0 0 1-1.826 1.572h-.002c-1.8 1.266-3.888 2.22-6.106 3.04l1.654 5.244c2.426-.897 4.917-1.997 7.245-3.635l.006-.005l.003-.002a17 17 0 0 0 2.639-2.287zm-12.64 6.089c-3.213.864-6.497 1.522-9.821 2.08l.784 5.479c3.421-.575 6.856-1.262 10.27-2.18zm-14.822 2.836c-3.346.457-6.71.83-10.084 1.148l.442 5.522c3.426-.322 6.858-.701 10.285-1.17zm-15.155 1.583c-3.381.268-6.77.486-10.162.67l.256 5.536c3.425-.185 6.853-.406 10.28-.678zm-15.259.92c-2.033.095-4.071.173-6.114.245l.168 5.541a560 560 0 0 0 6.166-.246z"
+											color="currentColor"
 										/>
 									</svg>
-									Clear All
+									Start New Route
 								</button>
 							</div>
 							<div class="sm:hidden relative">
@@ -318,7 +336,7 @@
 											<div
 												class="px-3 py-1 text-xs font-medium text-gray-500"
 											>
-												OPTIONS
+												Route Menu
 											</div>
 										</div>
 										<button
@@ -398,23 +416,26 @@
 												clearAll();
 												showMobileMenu = false;
 											"
-											class="w-full flex items-center text-left text-red-600 hover:bg-red-50 px-3 py-2 rounded transition-colors gap-2"
+											class="w-full flex items-center text-left text-green-600 hover:bg-green-50 px-3 py-2 rounded transition-colors gap-2"
 										>
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
-												class="h-4 w-4"
+												class="h-4 w-4 mb-1"
 												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
+												viewBox="0 0 100 100"
 											>
 												<path
-													stroke-linecap="round"
-													stroke-linejoin="round"
-													stroke-width="2"
-													d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+													fill="currentColor"
+													d="M21 32C9.459 32 0 41.43 0 52.94c0 4.46 1.424 8.605 3.835 12.012l14.603 25.244c2.045 2.672 3.405 2.165 5.106-.14l16.106-27.41c.325-.59.58-1.216.803-1.856A20.7 20.7 0 0 0 42 52.94C42 41.43 32.544 32 21 32m0 9.812c6.216 0 11.16 4.931 11.16 11.129S27.215 64.068 21 64.068S9.84 59.138 9.84 52.941S14.786 41.812 21 41.812"
+												/>
+												<path
+													fill="currentColor"
+													fill-rule="evenodd"
+													d="M88.209 37.412c-2.247.05-4.5.145-6.757.312l.348 5.532a126 126 0 0 1 6.513-.303zm-11.975.82c-3.47.431-6.97 1.045-10.43 2.032l1.303 5.361c3.144-.896 6.402-1.475 9.711-1.886zM60.623 42.12a24.5 24.5 0 0 0-3.004 1.583l-.004.005l-.006.002c-1.375.866-2.824 1.965-4.007 3.562c-.857 1.157-1.558 2.62-1.722 4.35l5.095.565c.038-.406.246-.942.62-1.446h.002v-.002c.603-.816 1.507-1.557 2.582-2.235l.004-.002a20 20 0 0 1 2.388-1.256zM58 54.655l-3.303 4.235c.783.716 1.604 1.266 2.397 1.726l.01.005l.01.006c2.632 1.497 5.346 2.342 7.862 3.144l1.446-5.318c-2.515-.802-4.886-1.576-6.918-2.73c-.582-.338-1.092-.691-1.504-1.068m13.335 5.294l-1.412 5.327l.668.208l.82.262c2.714.883 5.314 1.826 7.638 3.131l2.358-4.92c-2.81-1.579-5.727-2.611-8.538-3.525l-.008-.002l-.842-.269zm14.867 7.7l-3.623 3.92c.856.927 1.497 2.042 1.809 3.194l.002.006l.002.009c.372 1.345.373 2.927.082 4.525l5.024 1.072c.41-2.256.476-4.733-.198-7.178c-.587-2.162-1.707-4.04-3.098-5.548M82.72 82.643a12 12 0 0 1-1.826 1.572h-.002c-1.8 1.266-3.888 2.22-6.106 3.04l1.654 5.244c2.426-.897 4.917-1.997 7.245-3.635l.006-.005l.003-.002a17 17 0 0 0 2.639-2.287zm-12.64 6.089c-3.213.864-6.497 1.522-9.821 2.08l.784 5.479c3.421-.575 6.856-1.262 10.27-2.18zm-14.822 2.836c-3.346.457-6.71.83-10.084 1.148l.442 5.522c3.426-.322 6.858-.701 10.285-1.17zm-15.155 1.583c-3.381.268-6.77.486-10.162.67l.256 5.536c3.425-.185 6.853-.406 10.28-.678zm-15.259.92c-2.033.095-4.071.173-6.114.245l.168 5.541a560 560 0 0 0 6.166-.246z"
+													color="currentColor"
 												/>
 											</svg>
-											Clear All
+											Start New Route
 										</button>
 									</div>
 								</transition>
@@ -817,16 +838,16 @@
 			</div>
 		</div>
 
-		<!-- Confirm Clear All Modal -->
+		<!-- Confirm Start New Route Modal -->
 		<div
 			v-if="showConfirmClearModal"
 			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
 		>
 			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-				<h3 class="text-lg font-medium text-gray-800 mb-4">Clear All Waypoints?</h3>
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Start New Route</h3>
 				<p class="text-sm text-gray-600 mb-6">
-					This will remove all waypoints from the current route. Please be sure to save
-					this route first if you want to keep them.
+					This will remove any waypoints from the current route and start a new one.
+					Please be sure to save this route first if you want to keep it.
 				</p>
 				<div class="flex gap-3 justify-end">
 					<button
@@ -837,9 +858,9 @@
 					</button>
 					<button
 						@click="confirmClearAll"
-						class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+						class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
 					>
-						Clear All
+						Start New Route
 					</button>
 				</div>
 			</div>

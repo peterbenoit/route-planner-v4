@@ -1,5 +1,5 @@
 <template>
-	<div class="bottom-drawer" :class="{ open: isOpen }" :style="drawerStyle" @click.self="toggle">
+	<div class="bottom-drawer" :style="drawerStyle" @click.self="toggle">
 		<div
 			class="handle"
 			@click="toggle"
@@ -14,7 +14,7 @@
 		<div
 			class="flex items-center mb-2 ml-3 gap-2 cursor-pointer text-gray-400 mt-[-10px]"
 			@click="toggle"
-			:class="{ hidden: isOpen }"
+			:class="{ hidden: drawerState === 'open' || drawerState === 'peek' }"
 		>
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
 				<path
@@ -31,19 +31,35 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
-const isOpen = ref(false);
-const toggle = () => (isOpen.value = !isOpen.value);
-const open = () => (isOpen.value = true);
-const close = () => (isOpen.value = false);
+const drawerState = ref('closed'); // 'closed' | 'peek' | 'open'
+
+const drawerStyle = computed(() => {
+	switch (drawerState.value) {
+		case 'peek':
+			return { transform: 'translateY(75%)' };
+		case 'open':
+			return { transform: 'translateY(0%)' };
+		default:
+			return { transform: 'translateY(90%)' };
+	}
+});
+
+const toggle = () => {
+	if (drawerState.value === 'closed') drawerState.value = 'peek';
+	else if (drawerState.value === 'peek') drawerState.value = 'open';
+	else drawerState.value = 'closed';
+};
+
+const open = () => (drawerState.value = 'open');
+const close = () => (drawerState.value = 'closed');
 
 defineExpose({ toggle, open, close });
 
 let startY = 0;
 let currentY = 0;
 let dragging = false;
-const drawerStyle = ref({});
 
 const onDragStart = event => {
 	event.preventDefault();
@@ -57,19 +73,19 @@ const onDragMove = event => {
 	currentY = event.touches ? event.touches[0].clientY : event.clientY;
 	const deltaY = currentY - startY;
 	if (deltaY > 0) {
-		drawerStyle.value = {
-			transform: `translateY(${Math.min(deltaY, 300)}px)`,
-		};
+		// We can optionally show drag effect here, but drawerStyle is computed from drawerState,
+		// so for simplicity, no inline drag transform is applied.
 	}
 };
 
 const onDragEnd = () => {
 	if (!dragging) return;
 	const deltaY = currentY - startY;
-	if (deltaY > 50) {
-		close();
-	}
-	drawerStyle.value = {};
+
+	if (deltaY > 100) drawerState.value = 'closed';
+	else if (deltaY > 40) drawerState.value = 'peek';
+	else drawerState.value = 'open';
+
 	dragging = false;
 };
 </script>
@@ -80,6 +96,7 @@ const onDragEnd = () => {
 	bottom: 0;
 	left: 0;
 	right: 0;
+	height: 50%;
 	background: white;
 	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
 	border-top-left-radius: 12px;
@@ -87,10 +104,6 @@ const onDragEnd = () => {
 	transform: translateY(70%);
 	transition: transform 0.3s ease;
 	z-index: 999;
-}
-
-.bottom-drawer.open {
-	transform: translateY(0%);
 }
 
 .handle {
@@ -105,7 +118,7 @@ const onDragEnd = () => {
 }
 
 .drawer-content {
-	max-height: 60vh;
+	max-height: 90vh;
 	overflow-y: auto;
 	padding: 16px;
 }

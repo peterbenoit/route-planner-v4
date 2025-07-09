@@ -990,6 +990,13 @@
 			</div>
 		</div>
 	</div>
+
+	<div
+		v-if="toastMessage"
+		class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white text-sm px-4 py-2 rounded shadow-md z-50 transition-opacity duration-300"
+	>
+		{{ toastMessage }}
+	</div>
 </template>
 
 <script setup>
@@ -1009,7 +1016,7 @@ let debounceTimer = null;
 
 const showMobileMenu = ref(false);
 const showShareModal = ref(false);
-const copySuccess = ref(false);
+// const copySuccess = ref(false);
 
 const showConfirmDeleteModal = ref(false);
 const routeToDeleteId = ref(null);
@@ -1020,6 +1027,15 @@ const mapContainer = ref(null);
 const markers = [];
 const saveRouteInput = ref(null);
 const searchInput = ref(null);
+
+const toastMessage = ref('');
+
+const showToast = message => {
+	toastMessage.value = message;
+	setTimeout(() => {
+		toastMessage.value = '';
+	}, 2500);
+};
 
 const removeStop = index => {
 	stops.value.splice(index, 1);
@@ -1337,10 +1353,10 @@ const copyRouteLink = async () => {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
 		await copyToClipboard(`Check out the trip route I just made: ${shortUrl}`);
-		copySuccess.value = true;
-		setTimeout(() => {
-			copySuccess.value = false;
-		}, 2000);
+		// copySuccess.value = true;
+		// setTimeout(() => {
+		// 	copySuccess.value = false;
+		// }, 2000);
 	} catch (err) {
 		console.error('Failed to copy: ', err);
 	}
@@ -1353,10 +1369,10 @@ const copyPostText = async () => {
 		await copyToClipboard(
 			`I just built a custom trip route with RouteGuide — a simple tool for planning multi-stop journeys across the US. \n\nAdd waypoints, reorder them, and get an optimized route in seconds.\n\nCheck out my route: ${shortUrl} 🚐`
 		);
-		copySuccess.value = true;
-		setTimeout(() => {
-			copySuccess.value = false;
-		}, 2000);
+		// copySuccess.value = true;
+		// setTimeout(() => {
+		// 	copySuccess.value = false;
+		// }, 2000);
 	} catch (err) {
 		console.error('Failed to copy: ', err);
 	}
@@ -1376,7 +1392,8 @@ const getShortUrl = async longUrl => {
 
 const copyToClipboard = async text => {
 	if (navigator.clipboard && window.isSecureContext) {
-		return navigator.clipboard.writeText(text);
+		await navigator.clipboard.writeText(text);
+		showToast('Copied to clipboard');
 	} else {
 		const textarea = document.createElement('textarea');
 		textarea.value = text;
@@ -1387,6 +1404,7 @@ const copyToClipboard = async text => {
 		textarea.select();
 		try {
 			document.execCommand('copy');
+			showToast('Copied to clipboard');
 		} finally {
 			document.body.removeChild(textarea);
 		}

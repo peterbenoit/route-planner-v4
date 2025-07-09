@@ -787,6 +787,36 @@
 			</div>
 		</div>
 
+		<!-- Confirm Delete Modal -->
+		<div
+			v-if="showConfirmDeleteModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Confirm Deletion</h3>
+				<p class="text-sm text-gray-600 mb-6">
+					Are you sure you want to delete this route? This action cannot be undone.
+				</p>
+				<div class="flex gap-3 justify-end">
+					<button
+						@click="
+							showConfirmDeleteModal = false;
+							routeToDeleteId = null;
+						"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Cancel
+					</button>
+					<button
+						@click="confirmDelete"
+						class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+					>
+						Delete
+					</button>
+				</div>
+			</div>
+		</div>
+
 		<!-- Sticky Bottom Action Panel -->
 		<div
 			v-if="stops.length > 0"
@@ -870,6 +900,9 @@ const showMobileMenu = ref(false);
 const showShareModal = ref(false);
 const copySuccess = ref(false);
 
+const showConfirmDeleteModal = ref(false);
+const routeToDeleteId = ref(null);
+
 const map = ref(null);
 const mapContainer = ref(null);
 const markers = [];
@@ -929,10 +962,17 @@ const loadRoute = route => {
 };
 
 const deleteRoute = routeId => {
-	if (confirm('Are you sure you want to delete this route?')) {
-		savedRoutes.value = savedRoutes.value.filter(route => route.id !== routeId);
+	routeToDeleteId.value = routeId;
+	showConfirmDeleteModal.value = true;
+};
+
+const confirmDelete = () => {
+	if (routeToDeleteId.value) {
+		savedRoutes.value = savedRoutes.value.filter(route => route.id !== routeToDeleteId.value);
 		localStorage.setItem('savedRoutes', JSON.stringify(savedRoutes.value));
 	}
+	showConfirmDeleteModal.value = false;
+	routeToDeleteId.value = null;
 };
 
 const formatDate = dateString => {
@@ -1274,7 +1314,7 @@ const shareViaTwitter = async () => {
 		const twitterUrl = `https://twitter.com/intent/tweet?text=${tweetEncoded}`;
 		window.open(twitterUrl, '_blank');
 	} catch (error) {
-		console.error('Failed to share via Twitter:', error);
+		console.error('Failed to share via Twitter', error);
 	}
 };
 

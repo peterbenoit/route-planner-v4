@@ -1,6 +1,16 @@
 <template>
-	<div class="bottom-drawer" :class="{ open: isOpen }" @click.self="toggle">
-		<div class="handle" @click="toggle"></div>
+	<div class="bottom-drawer" :class="{ open: isOpen }" :style="drawerStyle" @click.self="toggle">
+		<div
+			class="handle"
+			@click="toggle"
+			@mousedown="onDragStart"
+			@mousemove="onDragMove"
+			@mouseup="onDragEnd"
+			@mouseleave="onDragEnd"
+			@touchstart="onDragStart"
+			@touchmove="onDragMove"
+			@touchend="onDragEnd"
+		></div>
 		<div
 			class="flex items-center mb-2 ml-3 gap-2 cursor-pointer text-gray-400 mt-[-10px]"
 			@click="toggle"
@@ -29,6 +39,39 @@ const open = () => (isOpen.value = true);
 const close = () => (isOpen.value = false);
 
 defineExpose({ toggle, open, close });
+
+let startY = 0;
+let currentY = 0;
+let dragging = false;
+const drawerStyle = ref({});
+
+const onDragStart = event => {
+	event.preventDefault();
+	event.stopPropagation();
+	dragging = true;
+	startY = event.touches ? event.touches[0].clientY : event.clientY;
+};
+
+const onDragMove = event => {
+	if (!dragging) return;
+	currentY = event.touches ? event.touches[0].clientY : event.clientY;
+	const deltaY = currentY - startY;
+	if (deltaY > 0) {
+		drawerStyle.value = {
+			transform: `translateY(${Math.min(deltaY, 300)}px)`,
+		};
+	}
+};
+
+const onDragEnd = () => {
+	if (!dragging) return;
+	const deltaY = currentY - startY;
+	if (deltaY > 50) {
+		close();
+	}
+	drawerStyle.value = {};
+	dragging = false;
+};
 </script>
 
 <style scoped>
@@ -56,7 +99,9 @@ defineExpose({ toggle, open, close });
 	background: #ccc;
 	border-radius: 2.5px;
 	margin: 10px auto;
-	cursor: pointer;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
 }
 
 .drawer-content {

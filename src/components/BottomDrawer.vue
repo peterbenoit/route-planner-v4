@@ -27,6 +27,7 @@
 					<button
 						@click="handleButtonClick('open-google-maps')"
 						:disabled="stops.length <= 1"
+						title="Open in Google Maps"
 						class="bg-white border border-blue-500 text-blue-600 w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-50 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300"
 					>
 						<svg
@@ -64,6 +65,7 @@
 				<div v-if="stops.length > 0" class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('handle-sort-stops')"
+						title="Sort stops by distance"
 						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
 					>
 						<svg
@@ -86,6 +88,7 @@
 				<div v-if="stops.length >= 2" class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-save-modal')"
+						title="Save a route"
 						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
 					>
 						<svg
@@ -109,6 +112,7 @@
 				<!-- Load Button -->
 				<div v-if="savedRoutes.length > 0" class="flex flex-col items-center space-y-1">
 					<button
+						title="Load a saved route"
 						@click="handleButtonClick('open-load-modal')"
 						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
 					>
@@ -134,6 +138,7 @@
 				<div v-if="stops.length >= 2" class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-share-modal')"
+						title="Share a route"
 						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
 					>
 						<svg
@@ -158,6 +163,7 @@
 				<div class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-clear-modal')"
+						title="Create a new route"
 						class="bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
 					>
 						<svg

@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="bottom-drawer"
+		class="bottom-drawer max-w-4xl mx-auto"
 		:style="drawerStyle"
 		:class="{ 'pointer-events-none bg-opacity-50': isModalOpen }"
 		@click.self="open"

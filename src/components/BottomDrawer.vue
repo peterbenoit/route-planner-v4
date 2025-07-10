@@ -294,5 +294,6 @@ const onDragEnd = () => {
 .drawer-content {
 	max-height: 90vh;
 	overflow-y: auto;
+	margin-top: 20px;
 }
 </style>

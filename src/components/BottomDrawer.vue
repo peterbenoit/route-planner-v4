@@ -9,7 +9,7 @@
 		<div
 			class="flex items-center mb-2 ml-3 gap-2 cursor-pointer text-gray-400 mt-[-10px]"
 			@click="toggle"
-			:class="{ hidden: drawerState === 'open' || drawerState === 'peek' }"
+			:class="{ hidden: drawerState === 'peek' }"
 		>
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
 				<path
@@ -204,14 +204,12 @@ defineProps([
 ]);
 import { ref, computed } from 'vue';
 
-const drawerState = ref('closed'); // 'closed' | 'peek' | 'open'
+const drawerState = ref('closed'); // 'closed' | 'peek'
 
 const drawerStyle = computed(() => {
 	switch (drawerState.value) {
 		case 'peek':
-			return { transform: 'translateY(65%)' };
-		case 'open':
-			return { transform: 'translateY(0%)' };
+			return { transform: 'translateY(60%)' };
 		default:
 			return { transform: 'translateY(87%)' };
 	}
@@ -219,11 +217,10 @@ const drawerStyle = computed(() => {
 
 const toggle = () => {
 	if (drawerState.value === 'closed') drawerState.value = 'peek';
-	else if (drawerState.value === 'peek') drawerState.value = 'open';
 	else drawerState.value = 'closed';
 };
 
-const open = () => (drawerState.value = 'open');
+const open = () => (drawerState.value = 'peek');
 const close = () => (drawerState.value = 'closed');
 
 const handleButtonClick = emitEventName => {

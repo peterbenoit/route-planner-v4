@@ -707,37 +707,6 @@
 				</div>
 			</div>
 		</div>
-
-		<!-- Sticky Bottom Action Panel -->
-		<!-- <div v-if="stops.length > 0"
-			class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 px-4 py-3 z-20 max-w-4xl mx-auto">
-			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
-				<button @click="openGoogleMaps" :disabled="stops.length <= 1"
-					class="flex-1 flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 py-2.5 px-4 rounded-full font-medium hover:bg-blue-50 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300">
-					<svg xmlns="http://www.w3.org/2000/svg" width="15" height="25" viewBox="0 0 256 367">
-						<path fill="#34a853"
-							d="M70.585 271.865a371 371 0 0 1 28.911 42.642c7.374 13.982 10.448 23.463 15.837 40.31c3.305 9.308 6.292 12.086 12.714 12.086c6.998 0 10.173-4.726 12.626-12.035c5.094-15.91 9.091-28.052 15.397-39.525c12.374-22.15 27.75-41.833 42.858-60.75c4.09-5.354 30.534-36.545 42.439-61.156c0 0 14.632-27.035 14.632-64.792c0-35.318-14.43-59.813-14.43-59.813l-41.545 11.126l-25.23 66.451l-6.242 9.163l-1.248 1.66l-1.66 2.078l-2.914 3.319l-4.164 4.163l-22.467 18.304l-56.17 32.432z" />
-						<path fill="#fbbc04"
-							d="M12.612 188.892c13.709 31.313 40.145 58.839 58.031 82.995l95.001-112.534s-13.384 17.504-37.662 17.504c-27.043 0-48.89-21.595-48.89-48.825c0-18.673 11.234-31.501 11.234-31.501l-64.489 17.28z" />
-						<path fill="#4285f4"
-							d="M166.705 5.787c31.552 10.173 58.558 31.53 74.893 63.023l-75.925 90.478s11.234-13.06 11.234-31.617c0-27.864-23.463-48.68-48.81-48.68c-23.969 0-37.735 17.475-37.735 17.475v-57z" />
-						<path fill="#1a73e8"
-							d="M30.015 45.765C48.86 23.218 82.02 0 127.736 0c22.18 0 38.89 5.823 38.89 5.823L90.29 96.516H36.205z" />
-						<path fill="#ea4335"
-							d="M12.612 188.892S0 164.194 0 128.414c0-33.817 13.146-63.377 30.015-82.649l60.318 50.759z" />
-					</svg>
-					Open in Google Maps
-				</button>
-				<button @click="handleSortRoute" :disabled="stops.length <= 1"
-					class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-6 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-blue-300">
-					<svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" viewBox="0 0 56 56">
-						<path fill="currentColor" fill-rule="evenodd"
-							d="M15.172 10a2 2 0 0 1 2 2v27.2l3.785-3.786a2 2 0 0 1 2.828 2.829l-7.07 7.07l-.122.113l-.128.1a2 2 0 0 1-2.63-.038l-.178-.174l-7.071-7.071a2 2 0 0 1 2.828-2.829l3.758 3.758V12a2 2 0 0 1 2-2M31 28a2 2 0 1 1 0 4h-8a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4z" />
-					</svg>
-					Sort Route
-				</button>
-			</div>
-		</div> -->
 	</div>
 
 	<div
@@ -754,66 +723,11 @@
 		@open-save-modal="showSaveModal = true"
 		@open-load-modal="showLoadModal = true"
 		@open-share-modal="showShareModal = true"
+		@handle-sort-stops="handleSortRoute"
+		@open-google-maps="openGoogleMaps"
 		@open-clear-modal="showConfirmClearModal = true"
 		:isModalOpen="isModalOpen"
 	>
-		<div v-if="stops.length > 0">
-			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
-				<button
-					@click="openGoogleMaps"
-					:disabled="stops.length <= 1"
-					class="flex-1 flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 py-2.5 px-4 rounded-full font-medium hover:bg-blue-50 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300"
-				>
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="15"
-						height="25"
-						viewBox="0 0 256 367"
-					>
-						<path
-							fill="#34a853"
-							d="M70.585 271.865a371 371 0 0 1 28.911 42.642c7.374 13.982 10.448 23.463 15.837 40.31c3.305 9.308 6.292 12.086 12.714 12.086c6.998 0 10.173-4.726 12.626-12.035c5.094-15.91 9.091-28.052 15.397-39.525c12.374-22.15 27.75-41.833 42.858-60.75c4.09-5.354 30.534-36.545 42.439-61.156c0 0 14.632-27.035 14.632-64.792c0-35.318-14.43-59.813-14.43-59.813l-41.545 11.126l-25.23 66.451l-6.242 9.163l-1.248 1.66l-1.66 2.078l-2.914 3.319l-4.164 4.163l-22.467 18.304l-56.17 32.432z"
-						/>
-						<path
-							fill="#fbbc04"
-							d="M12.612 188.892c13.709 31.313 40.145 58.839 58.031 82.995l95.001-112.534s-13.384 17.504-37.662 17.504c-27.043 0-48.89-21.595-48.89-48.825c0-18.673 11.234-31.501 11.234-31.501l-64.489 17.28z"
-						/>
-						<path
-							fill="#4285f4"
-							d="M166.705 5.787c31.552 10.173 58.558 31.53 74.893 63.023l-75.925 90.478s11.234-13.06 11.234-31.617c0-27.864-23.463-48.68-48.81-48.68c-23.969 0-37.735 17.475-37.735 17.475v-57z"
-						/>
-						<path
-							fill="#1a73e8"
-							d="M30.015 45.765C48.86 23.218 82.02 0 127.736 0c22.18 0 38.89 5.823 38.89 5.823L90.29 96.516H36.205z"
-						/>
-						<path
-							fill="#ea4335"
-							d="M12.612 188.892S0 164.194 0 128.414c0-33.817 13.146-63.377 30.015-82.649l60.318 50.759z"
-						/>
-					</svg>
-					Open in Google Maps
-				</button>
-				<button
-					@click="handleSortRoute"
-					:disabled="stops.length <= 1"
-					class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-6 rounded-full font-medium hover:bg-blue-700 transition-colors shadow-sm disabled:cursor-not-allowed disabled:bg-blue-300"
-				>
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="18px"
-						height="18px"
-						viewBox="0 0 56 56"
-					>
-						<path
-							fill="currentColor"
-							fill-rule="evenodd"
-							d="M15.172 10a2 2 0 0 1 2 2v27.2l3.785-3.786a2 2 0 0 1 2.828 2.829l-7.07 7.07l-.122.113l-.128.1a2 2 0 0 1-2.63-.038l-.178-.174l-7.071-7.071a2 2 0 0 1 2.828-2.829l3.758 3.758V12a2 2 0 0 1 2-2M31 28a2 2 0 1 1 0 4h-8a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4z"
-						/>
-					</svg>
-					Sort Route
-				</button>
-			</div>
-		</div>
 	</BottomDrawer>
 </template>
 
@@ -839,7 +753,7 @@ const saveRouteName = ref('');
 const savedRoutes = ref([]);
 let debounceTimer = null;
 
-const showMobileMenu = ref(false);
+// const showMobileMenu = ref(false);
 const showShareModal = ref(false);
 // const copySuccess = ref(false);
 
@@ -1292,8 +1206,6 @@ const shareViaLinkedIn = async () => {
 		console.error('Failed to share via LinkedIn:', error);
 	}
 };
-
-// const shareViaTwitter = async () => {
 // 	try {
 // 		const routeName = currentRouteName.value || 'My Route';
 // 		const stopCount = stops.value.length;

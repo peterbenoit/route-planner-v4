@@ -707,6 +707,34 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Confirm Overwrite Route Modal -->
+		<div
+			v-if="showConfirmOverwriteModal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+		>
+			<div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+				<h3 class="text-lg font-medium text-gray-800 mb-4">Route Already Exists</h3>
+				<p class="text-sm text-gray-600 mb-6">
+					A route named "{{ routeNameToOverwrite }}" already exists. Would you like to
+					overwrite it?
+				</p>
+				<div class="flex gap-3 justify-end">
+					<button
+						@click="showConfirmOverwriteModal = false"
+						class="px-4 py-2 text-gray-600 hover:text-gray-800"
+					>
+						Cancel
+					</button>
+					<button
+						@click="confirmOverwriteRoute"
+						class="px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700"
+					>
+						Overwrite
+					</button>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<div
@@ -761,6 +789,10 @@ const showConfirmDeleteModal = ref(false);
 const routeToDeleteId = ref(null);
 const showConfirmClearModal = ref(false);
 
+const showConfirmOverwriteModal = ref(false);
+const routeNameToOverwrite = ref('');
+const routeDataToSave = ref(null);
+
 const map = ref(null);
 const mapContainer = ref(null);
 const markers = [];
@@ -807,31 +839,63 @@ const loadSavedRoutes = () => {
 const saveRoute = () => {
 	if (!saveRouteName.value.trim() || stops.value.length < 2) return;
 
-	let routeName = saveRouteName.value.trim();
+	const routeName = saveRouteName.value.trim();
+	const existingRoute = savedRoutes.value.find(
+		route => route.name.toLowerCase() === routeName.toLowerCase()
+	);
 
-	// Check for existing routes and auto-increment if needed
-	const existingNames = savedRoutes.value.map(route => route.name.toLowerCase());
-	let counter = 1;
-	let finalName = routeName;
+	if (existingRoute) {
+		// Route exists, prompt for overwrite
+		routeNameToOverwrite.value = routeName;
+		routeDataToSave.value = {
+			name: routeName,
+			stops: [...stops.value],
+			createdAt: new Date().toISOString(),
+		};
+		showConfirmOverwriteModal.value = true;
+	} else {
+		// Route doesn't exist, save normally
+		const route = {
+			id: Date.now().toString(),
+			name: routeName,
+			stops: [...stops.value],
+			createdAt: new Date().toISOString(),
+		};
 
-	while (existingNames.includes(finalName.toLowerCase())) {
-		counter++;
-		finalName = `${routeName} (${counter})`;
+		savedRoutes.value.push(route);
+		localStorage.setItem('savedRoutes', JSON.stringify(savedRoutes.value));
+
+		currentRouteName.value = route.name;
+		saveRouteName.value = '';
+		showSaveModal.value = false;
+	}
+};
+
+const confirmOverwriteRoute = () => {
+	if (!routeDataToSave.value) return;
+
+	// Find and update the existing route
+	const existingRouteIndex = savedRoutes.value.findIndex(
+		route => route.name.toLowerCase() === routeDataToSave.value.name.toLowerCase()
+	);
+
+	if (existingRouteIndex !== -1) {
+		// Update existing route, keep the original ID
+		savedRoutes.value[existingRouteIndex] = {
+			...savedRoutes.value[existingRouteIndex],
+			stops: routeDataToSave.value.stops,
+			createdAt: routeDataToSave.value.createdAt,
+		};
 	}
 
-	const route = {
-		id: Date.now().toString(),
-		name: finalName,
-		stops: [...stops.value],
-		createdAt: new Date().toISOString(),
-	};
-
-	savedRoutes.value.push(route);
 	localStorage.setItem('savedRoutes', JSON.stringify(savedRoutes.value));
 
-	currentRouteName.value = route.name;
+	currentRouteName.value = routeDataToSave.value.name;
 	saveRouteName.value = '';
 	showSaveModal.value = false;
+	showConfirmOverwriteModal.value = false;
+	routeDataToSave.value = null;
+	routeNameToOverwrite.value = '';
 };
 
 const loadRoute = route => {

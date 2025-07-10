@@ -604,7 +604,7 @@
 							>
 								Copy Post Text
 							</button>
-							<button
+							<!-- <button
 								type="button"
 								class="relative group"
 								data-tooltip-target="tooltip-copy"
@@ -630,7 +630,7 @@
 								Selecting this will copy some basic information about the route to
 								your clipboard, including a sharable link.
 								<div class="tooltip-arrow" data-popper-arrow></div>
-							</div>
+							</div> -->
 						</div>
 					</div>
 					<button

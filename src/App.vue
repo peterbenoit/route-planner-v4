@@ -204,6 +204,7 @@
 						<div class="relative text-gray-500">
 							<button
 								@click="drawerRef?.toggle()"
+								title="Open Bottom Drawer"
 								class="text-gray-400 hover:text-gray-600 transition-opacity p-1 rounded-full hover:bg-gray-100"
 							>
 								<svg

@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="bottom-drawer max-w-4xl mx-auto"
+		class="bottom-drawer max-w-4xl mx-auto px-[3rem]"
 		:style="drawerStyle"
 		:class="{ 'pointer-events-none bg-opacity-50': isModalOpen }"
 		@click.self="open"
@@ -135,7 +135,7 @@ const drawerStyle = computed(() => {
 		case 'open':
 			return { transform: 'translateY(0%)' };
 		default:
-			return { transform: 'translateY(90%)' };
+			return { transform: 'translateY(87%)' };
 	}
 });
 

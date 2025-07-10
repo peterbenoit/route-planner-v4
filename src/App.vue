@@ -775,7 +775,12 @@
 							>
 								Copy Post Text
 							</button>
-							<button type="button" class="relative group">
+							<button
+								type="button"
+								class="relative group"
+								data-tooltip-target="tooltip-copy"
+								data-tooltip-trigger="click"
+							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									width="16"
@@ -787,13 +792,16 @@
 										d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"
 									/>
 								</svg>
-								<div
-									class="absolute left-full text-left top-1/2 ml-2 -translate-y-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 min-w-[200px] z-10"
-								>
-									Selecting this will copy some basic information about the route
-									to your clipboard, including a sharable link.
-								</div>
 							</button>
+							<div
+								id="tooltip-copy"
+								role="tooltip"
+								class="absolute left-full text-left top-1/2 ml-2 -translate-y-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 min-w-[200px] z-10"
+							>
+								Selecting this will copy some basic information about the route to
+								your clipboard, including a sharable link.
+								<div class="tooltip-arrow" data-popper-arrow></div>
+							</div>
 						</div>
 					</div>
 					<button

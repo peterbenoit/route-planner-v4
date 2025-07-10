@@ -1,5 +1,10 @@
 <template>
-	<div class="bottom-drawer" :style="drawerStyle" @click.self="open">
+	<div
+		class="bottom-drawer"
+		:style="drawerStyle"
+		:class="{ 'pointer-events-none bg-opacity-50': isModalOpen }"
+		@click.self="open"
+	>
 		<div class="handle" @click="toggle"></div>
 		<div
 			class="flex items-center mb-2 ml-3 gap-2 cursor-pointer text-gray-400 mt-[-10px]"
@@ -115,6 +120,7 @@ defineProps([
 	'showLoadModal',
 	'showShareModal',
 	'clearAll',
+	'isModalOpen',
 ]);
 import { ref, computed } from 'vue';
 

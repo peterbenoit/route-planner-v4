@@ -918,6 +918,7 @@
 		@open-load-modal="showLoadModal = true"
 		@open-share-modal="showShareModal = true"
 		:clearAll="clearAll"
+		:isModalOpen="isModalOpen"
 	>
 		<div v-if="stops.length > 0">
 			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
@@ -980,13 +981,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, nextTick } from 'vue';
+import { ref, onMounted, watch, nextTick, computed } from 'vue';
 import draggable from 'vuedraggable';
 import { Loader } from '@googlemaps/js-api-loader';
 import confetti from 'canvas-confetti';
 import BottomDrawer from './components/BottomDrawer.vue';
 
 const drawerRef = ref(null);
+const isModalOpen = computed(
+	() => showSaveModal.value || showLoadModal.value || showShareModal.value
+);
 
 const stops = ref([]);
 const searchQuery = ref('');

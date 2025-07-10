@@ -201,189 +201,23 @@
 						>
 							{{ currentRouteName || 'Your Route' }}
 						</h2>
-						<div class="relative text-xs text-gray-500">
-							<div class="hidden sm:flex items-center space-x-2">
-								<button
-									v-if="stops.length >= 2"
-									@click="showSaveModal = true"
-									class="flex items-center gap-1 text-blue-500 hover:underline"
+						<div class="relative text-gray-500">
+							<button
+								@click="drawerRef?.toggle()"
+								class="text-gray-400 hover:text-gray-600 transition-opacity p-1 rounded-full hover:bg-gray-100"
+							>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
 								>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-3.5 w-3.5"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
-										/>
-									</svg>
-									Save Route
-								</button>
-								<span
-									v-if="stops.length >= 2 && savedRoutes.length > 0"
-									class="text-gray-300"
-									>|</span
-								>
-								<button
-									v-if="savedRoutes.length > 0"
-									@click="showLoadModal = true"
-									class="flex items-center gap-1 text-blue-500 hover:underline"
-								>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-3.5 w-3.5"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-										/>
-									</svg>
-									Load Route
-								</button>
-								<span
-									v-if="
-										(savedRoutes.length > 0 || stops.length >= 2) &&
-										stops.length >= 1
-									"
-									class="text-gray-300"
-									>|</span
-								>
-								<button
-									v-if="stops.length >= 2"
-									@click="showShareModal = true"
-									class="flex items-center gap-1 text-blue-500 hover:underline"
-								>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-3.5 w-3.5"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
-										/>
-									</svg>
-									Share Route
-								</button>
-								<span v-if="stops.length >= 1" class="text-gray-300">|</span>
-								<button
-									@click="clearAll()"
-									class="flex items-center gap-1 text-green-600 hover:underline"
-								>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										class="h-4 w-4 mb-1"
-										fill="none"
-										viewBox="0 0 100 100"
-									>
-										<path
-											fill="currentColor"
-											d="M21 32C9.459 32 0 41.43 0 52.94c0 4.46 1.424 8.605 3.835 12.012l14.603 25.244c2.045 2.672 3.405 2.165 5.106-.14l16.106-27.41c.325-.59.58-1.216.803-1.856A20.7 20.7 0 0 0 42 52.94C42 41.43 32.544 32 21 32m0 9.812c6.216 0 11.16 4.931 11.16 11.129S27.215 64.068 21 64.068S9.84 59.138 9.84 52.941S14.786 41.812 21 41.812"
-										/>
-										<path
-											fill="currentColor"
-											fill-rule="evenodd"
-											d="M88.209 37.412c-2.247.05-4.5.145-6.757.312l.348 5.532a126 126 0 0 1 6.513-.303zm-11.975.82c-3.47.431-6.97 1.045-10.43 2.032l1.303 5.361c3.144-.896 6.402-1.475 9.711-1.886zM60.623 42.12a24.5 24.5 0 0 0-3.004 1.583l-.004.005l-.006.002c-1.375.866-2.824 1.965-4.007 3.562c-.857 1.157-1.558 2.62-1.722 4.35l5.095.565c.038-.406.246-.942.62-1.446h.002v-.002c.603-.816 1.507-1.557 2.582-2.235l.004-.002a20 20 0 0 1 2.388-1.256zM58 54.655l-3.303 4.235c.783.716 1.604 1.266 2.397 1.726l.01.005l.01.006c2.632 1.497 5.346 2.342 7.862 3.144l1.446-5.318c-2.515-.802-4.886-1.576-6.918-2.73c-.582-.338-1.092-.691-1.504-1.068m13.335 5.294l-1.412 5.327l.668.208l.82.262c2.714.883 5.314 1.826 7.638 3.131l2.358-4.92c-2.81-1.579-5.727-2.611-8.538-3.525l-.008-.002l-.842-.269zm14.867 7.7l-3.623 3.92c.856.927 1.497 2.042 1.809 3.194l.002.006l.002.009c.372 1.345.373 2.927.082 4.525l5.024 1.072c.41-2.256.476-4.733-.198-7.178c-.587-2.162-1.707-4.04-3.098-5.548M82.72 82.643a12 12 0 0 1-1.826 1.572h-.002c-1.8 1.266-3.888 2.22-6.106 3.04l1.654 5.244c2.426-.897 4.917-1.997 7.245-3.635l.006-.005l.003-.002a17 17 0 0 0 2.639-2.287zm-12.64 6.089c-3.213.864-6.497 1.522-9.821 2.08l.784 5.479c3.421-.575 6.856-1.262 10.27-2.18zm-14.822 2.836c-3.346.457-6.71.83-10.084 1.148l.442 5.522c3.426-.322 6.858-.701 10.285-1.17zm-15.155 1.583c-3.381.268-6.77.486-10.162.67l.256 5.536c3.425-.185 6.853-.406 10.28-.678zm-15.259.92c-2.033.095-4.071.173-6.114.245l.168 5.541a560 560 0 0 0 6.166-.246z"
-											color="currentColor"
-										/>
-									</svg>
-									Start New Route
-								</button>
-							</div>
-							<!-- Mobile menu button -->
-							<div class="sm:hidden relative">
-								<button
-									@click="drawerRef?.toggle()"
-									class="text-gray-400 hover:text-gray-600 transition-opacity p-1 rounded-full hover:bg-gray-100"
-								>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="24"
-										height="24"
-										viewBox="0 0 24 24"
-									>
-										<path
-											fill="currentColor"
-											d="M12 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2"
-										/>
-									</svg>
-								</button>
-								<!-- <transition name="fade">
-									<div v-if="showMobileMenu" class="fixed inset-0 z-10"
-										@click="showMobileMenu = false"></div>
-								</transition>
-								<transition name="menu-scale">
-									<div v-if="showMobileMenu"
-										class="absolute bg-white border border-gray-200 rounded-lg shadow-lg mt-1 top-full right-0 z-20 p-2 w-40">
-										<div class="py-1 border-b border-gray-100 mb-1">
-											<div class="px-3 py-1 text-xs font-medium text-gray-500">
-												Route Menu
-											</div>
-										</div>
-										<button v-if="stops.length >= 2" @click="
-											showSaveModal = true;
-										showMobileMenu = false;
-										" class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2">
-											<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-												viewBox="0 0 24 24" stroke="currentColor">
-												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-													d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
-											</svg>
-											Save Route
-										</button>
-										<button v-if="savedRoutes.length > 0" @click="
-											showLoadModal = true;
-										showMobileMenu = false;
-										" class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2">
-											<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-												viewBox="0 0 24 24" stroke="currentColor">
-												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-													d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-											</svg>
-											Load Route
-										</button>
-										<button v-if="stops.length >= 2" @click="
-											showShareModal = true;
-										showMobileMenu = false;
-										" class="w-full flex items-center text-left text-blue-600 hover:bg-blue-50 px-3 py-2 rounded transition-colors gap-2">
-											<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-												viewBox="0 0 24 24" stroke="currentColor">
-												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-													d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-											</svg>
-											Share Route
-										</button>
-										<button @click="
-											clearAll();
-										showMobileMenu = false;
-										" class="w-full flex items-center text-left text-green-600 hover:bg-green-50 px-3 py-2 rounded transition-colors gap-2">
-											<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mb-1" fill="none"
-												viewBox="0 0 100 100">
-												<path fill="currentColor"
-													d="M21 32C9.459 32 0 41.43 0 52.94c0 4.46 1.424 8.605 3.835 12.012l14.603 25.244c2.045 2.672 3.405 2.165 5.106-.14l16.106-27.41c.325-.59.58-1.216.803-1.856A20.7 20.7 0 0 0 42 52.94C42 41.43 32.544 32 21 32m0 9.812c6.216 0 11.16 4.931 11.16 11.129S27.215 64.068 21 64.068S9.84 59.138 9.84 52.941S14.786 41.812 21 41.812" />
-												<path fill="currentColor" fill-rule="evenodd"
-													d="M88.209 37.412c-2.247.05-4.5.145-6.757.312l.348 5.532a126 126 0 0 1 6.513-.303zm-11.975.82c-3.47.431-6.97 1.045-10.43 2.032l1.303 5.361c3.144-.896 6.402-1.475 9.711-1.886zM60.623 42.12a24.5 24.5 0 0 0-3.004 1.583l-.004.005l-.006.002c-1.375.866-2.824 1.965-4.007 3.562c-.857 1.157-1.558 2.62-1.722 4.35l5.095.565c.038-.406.246-.942.62-1.446h.002v-.002c.603-.816 1.507-1.557 2.582-2.235l.004-.002a20 20 0 0 1 2.388-1.256zM58 54.655l-3.303 4.235c.783.716 1.604 1.266 2.397 1.726l.01.005l.01.006c2.632 1.497 5.346 2.342 7.862 3.144l1.446-5.318c-2.515-.802-4.886-1.576-6.918-2.73c-.582-.338-1.092-.691-1.504-1.068m13.335 5.294l-1.412 5.327l.668.208l.82.262c2.714.883 5.314 1.826 7.638 3.131l2.358-4.92c-2.81-1.579-5.727-2.611-8.538-3.525l-.008-.002l-.842-.269zm14.867 7.7l-3.623 3.92c.856.927 1.497 2.042 1.809 3.194l.002.006l.002.009c.372 1.345.373 2.927.082 4.525l5.024 1.072c.41-2.256.476-4.733-.198-7.178c-.587-2.162-1.707-4.04-3.098-5.548M82.72 82.643a12 12 0 0 1-1.826 1.572h-.002c-1.8 1.266-3.888 2.22-6.106 3.04l1.654 5.244c2.426-.897 4.917-1.997 7.245-3.635l.006-.005l.003-.002a17 17 0 0 0 2.639-2.287zm-12.64 6.089c-3.213.864-6.497 1.522-9.821 2.08l.784 5.479c3.421-.575 6.856-1.262 10.27-2.18zm-14.822 2.836c-3.346.457-6.71.83-10.084 1.148l.442 5.522c3.426-.322 6.858-.701 10.285-1.17zm-15.155 1.583c-3.381.268-6.77.486-10.162.67l.256 5.536c3.425-.185 6.853-.406 10.28-.678zm-15.259.92c-2.033.095-4.071.173-6.114.245l.168 5.541a560 560 0 0 0 6.166-.246z"
-													color="currentColor" />
-											</svg>
-											Start New Route
-										</button>
-									</div>
-								</transition> -->
-							</div>
+									<path
+										fill="currentColor"
+										d="M12 16a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2"
+									/>
+								</svg>
+							</button>
 						</div>
 					</div>
 					<draggable

@@ -131,7 +131,7 @@ const drawerState = ref('closed'); // 'closed' | 'peek' | 'open'
 const drawerStyle = computed(() => {
 	switch (drawerState.value) {
 		case 'peek':
-			return { transform: 'translateY(75%)' };
+			return { transform: 'translateY(65%)' };
 		case 'open':
 			return { transform: 'translateY(0%)' };
 		default:
@@ -192,7 +192,7 @@ const onDragEnd = () => {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	height: 50%;
+	height: 35%;
 	background: white;
 	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
 	border-top-left-radius: 12px;

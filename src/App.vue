@@ -910,7 +910,15 @@
 		{{ toastMessage }}
 	</div>
 
-	<BottomDrawer ref="drawerRef">
+	<BottomDrawer
+		ref="drawerRef"
+		:stops="stops"
+		:savedRoutes="savedRoutes"
+		@open-save-modal="showSaveModal = true"
+		@open-load-modal="showLoadModal = true"
+		@open-share-modal="showShareModal = true"
+		:clearAll="clearAll"
+	>
 		<div v-if="stops.length > 0">
 			<div class="flex items-center gap-4 max-w-screen-lg mx-auto">
 				<button

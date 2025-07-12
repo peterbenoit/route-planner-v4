@@ -9,7 +9,7 @@
 		<div
 			class="flex items-center mb-2 ml-3 gap-2 cursor-pointer text-gray-400 mt-[-10px]"
 			@click="toggle"
-			:class="{ hidden: drawerState === 'peek' }"
+			:class="{ hidden: drawerState === 'closed' }"
 		>
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
 				<path
@@ -219,9 +219,9 @@ const drawerState = ref('closed'); // 'closed' | 'peek'
 const drawerStyle = computed(() => {
 	switch (drawerState.value) {
 		case 'peek':
-			return { transform: 'translateY(50%)' };
-		default:
 			return { transform: 'translateY(82%)' };
+		default:
+			return { transform: 'translateY(60%)' };
 	}
 });
 

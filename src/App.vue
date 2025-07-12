@@ -128,40 +128,143 @@
 						<div>
 							<h3 class="font-medium text-gray-700 mb-2">What is Route Guide?</h3>
 							<p class="text-gray-600">
-								Route Guide helps you plan trips with multiple stops - like visiting
-								several friends, running errands around town, or planning a vacation
-								with many destinations. Instead of figuring out directions between
-								each place yourself, this tool maps everything out for you and shows
-								the best order to visit them all.
+								Route Guide is a simple tool to help you plan trips with multiple
+								stops. Whether you're organizing a vacation, a road trip, or just
+								running errands, it makes figuring out the best route easy and
+								stress-free. Instead of manually planning each stop, Route Guide
+								maps everything out for you and suggests the best order to visit
+								them.
 							</p>
 						</div>
 						<div>
-							<h3 class="font-medium text-gray-700 mb-2">How to get started:</h3>
+							<h3 class="font-medium text-gray-700 mb-2">Why use Route Guide?</h3>
+							<p class="text-gray-600">
+								Planning trips can be overwhelming, especially when you have many
+								places to visit. Route Guide takes the guesswork out of planning by
+								optimizing your route, saving you time and effort. You can also save
+								your trips to revisit them later or share them with friends and
+								family.
+							</p>
+						</div>
+						<div>
+							<h3 class="font-medium text-gray-700 mb-2">
+								It's easy to get started:
+							</h3>
 							<ol class="list-decimal ml-5 text-gray-600 space-y-2">
-								<li>Type a place you want to visit in the search box at the top</li>
-								<li>Click on the place when it appears in the list below</li>
-								<li>Add more places the same way to build your complete trip</li>
 								<li>
-									To change the order, hover over any stop and drag it up or down
-									using the grip handle that appears
+									Type a place you want to visit in the search box at the top of
+									the page.
 								</li>
 								<li>
-									Click "Sort Route" to let the app arrange your stops in the most
-									efficient order
+									Click on the place when it appears in the list below the search
+									box.
+								</li>
+								<li>Add more places the same way to build your trip.</li>
+								<li>
+									If you want to change the order of your stops you can drag them
+									up or down or, click
+									<svg
+										data-v-7a9b0acf=""
+										xmlns="http://www.w3.org/2000/svg"
+										width="22px"
+										height="22px"
+										viewBox="0 0 56 56"
+										class="text-blue-600 inline mt-[-5px]"
+									>
+										<path
+											data-v-7a9b0acf=""
+											fill="currentColor"
+											fill-rule="evenodd"
+											d="M15.172 10a2 2 0 0 1 2 2v27.2l3.785-3.786a2 2 0 0 1 2.828 2.829l-7.07 7.07l-.122.113l-.128.1a2 2 0 0 1-2.63-.038l-.178-.174l-7.071-7.071a2 2 0 0 1 2.828-2.829l3.758 3.758V12a2 2 0 0 1 2-2M31 28a2 2 0 1 1 0 4h-8a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4zm8-8a2 2 0 1 1 0 4H23a2 2 0 1 1 0-4z"
+										></path>
+									</svg>
+									"Sort" to let the app arrange them in the most efficient order.
 								</li>
 								<li>
-									Click "Open in Google Maps" to get turn-by-turn driving
-									directions
+									Click the
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="14"
+										height="24"
+										class="inline mt-[-5px]"
+										viewBox="0 0 256 367"
+										data-v-7a9b0acf=""
+									>
+										<path
+											fill="#34a853"
+											d="M70.585 271.865a371 371 0 0 1 28.911 42.642c7.374 13.982 10.448 23.463 15.837 40.31c3.305 9.308 6.292 12.086 12.714 12.086c6.998 0 10.173-4.726 12.626-12.035c5.094-15.91 9.091-28.052 15.397-39.525c12.374-22.15 27.75-41.833 42.858-60.75c4.09-5.354 30.534-36.545 42.439-61.156c0 0 14.632-27.035 14.632-64.792c0-35.318-14.43-59.813-14.43-59.813l-41.545 11.126l-25.23 66.451l-6.242 9.163l-1.248 1.66l-1.66 2.078l-2.914 3.319l-4.164 4.163l-22.467 18.304l-56.17 32.432z"
+											data-v-7a9b0acf=""
+										></path>
+										<path
+											fill="#fbbc04"
+											d="M12.612 188.892c13.709 31.313 40.145 58.839 58.031 82.995l95.001-112.534s-13.384 17.504-37.662 17.504c-27.043 0-48.89-21.595-48.89-48.825c0-18.673 11.234-31.501 11.234-31.501l-64.489 17.28z"
+											data-v-7a9b0acf=""
+										></path>
+										<path
+											fill="#4285f4"
+											d="M166.705 5.787c31.552 10.173 58.558 31.53 74.893 63.023l-75.925 90.478s11.234-13.06 11.234-31.617c0-27.864-23.463-48.68-48.81-48.68c-23.969 0-37.735 17.475-37.735 17.475v-57z"
+											data-v-7a9b0acf=""
+										></path>
+										<path
+											fill="#1a73e8"
+											d="M30.015 45.765C48.86 23.218 82.02 0 127.736 0c22.18 0 38.89 5.823 38.89 5.823L90.29 96.516H36.205z"
+											data-v-7a9b0acf=""
+										></path>
+										<path
+											fill="#ea4335"
+											d="M12.612 188.892S0 164.194 0 128.414c0-33.817 13.146-63.377 30.015-82.649l60.318 50.759z"
+											data-v-7a9b0acf=""
+										></path>
+									</svg>
+									Google button to get turn-by-turn directions for your trip.
 								</li>
 								<li>
-									Give your trip a name and save it so you can use it again later
+									Give your trip a name and save it so you can revisit it later.
 								</li>
 								<li>
-									Click "Start New Route" when you want to plan a different trip
+									Click the
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										class="text-green-600 inline h-6 w-6 mt-[-10px]"
+										fill="none"
+										viewBox="0 0 100 100"
+									>
+										<path
+											fill="currentColor"
+											d="M21 32C9.459 32 0 41.43 0 52.94c0 4.46 1.424 8.605 3.835 12.012l14.603 25.244c2.045 2.672 3.405 2.165 5.106-.14l16.106-27.41c.325-.59.58-1.216.803-1.856A20.7 20.7 0 0 0 42 52.94C42 41.43 32.544 32 21 32m0 9.812c6.216 0 11.16 4.931 11.16 11.129S27.215 64.068 21 64.068S9.84 59.138 9.84 52.941S14.786 41.812 21 41.812"
+										/>
+										<path
+											fill="currentColor"
+											fill-rule="evenodd"
+											d="M88.209 37.412c-2.247.05-4.5.145-6.757.312l.348 5.532a126 126 0 0 1 6.513-.303zm-11.975.82c-3.47.431-6.97 1.045-10.43 2.032l1.303 5.361c3.144-.896 6.402-1.475 9.711-1.886zM60.623 42.12a24.5 24.5 0 0 0-3.004 1.583l-.004.005l-.006.002c-1.375.866-2.824 1.965-4.007 3.562c-.857 1.157-1.558 2.62-1.722 4.35l5.095.565c.038-.406.246-.942.62-1.446h.002v-.002c.603-.816 1.507-1.557 2.582-2.235l.004-.002a20 20 0 0 1 2.388-1.256zM58 54.655l-3.303 4.235c.783.716 1.604 1.266 2.397 1.726l.01.005l.01.006c2.632 1.497 5.346 2.342 7.862 3.144l1.446-5.318c-2.515-.802-4.886-1.576-6.918-2.73c-.582-.338-1.092-.691-1.504-1.068m13.335 5.294l-1.412 5.327l.668.208l.82.262c2.714.883 5.314 1.826 7.638 3.131l2.358-4.92c-2.81-1.579-5.727-2.611-8.538-3.525l-.008-.002l-.842-.269zm14.867 7.7l-3.623 3.92c.856.927 1.497 2.042 1.809 3.194l.002.006l.002.009c.372 1.345.373 2.927.082 4.525l5.024 1.072c.41-2.256.476-4.733-.198-7.178c-.587-2.162-1.707-4.04-3.098-5.548M82.72 82.643a12 12 0 0 1-1.826 1.572h-.002c-1.8 1.266-3.888 2.22-6.106 3.04l1.654 5.244c2.426-.897 4.917-1.997 7.245-3.635l.006-.005l.003-.002a17 17 0 0 0 2.639-2.287zm-12.64 6.089c-3.213.864-6.497 1.522-9.821 2.08l.784 5.479c3.421-.575 6.856-1.262 10.27-2.18zm-14.822 2.836c-3.346.457-6.71.83-10.084 1.148l.442 5.522c3.426-.322 6.858-.701 10.285-1.17zm-15.155 1.583c-3.381.268-6.77.486-10.162.67l.256 5.536c3.425-.185 6.853-.406 10.28-.678zm-15.259.92c-2.033.095-4.071.173-6.114.245l.168 5.541a560 560 0 0 0 6.166-.246z"
+											color="currentColor"
+										/>
+									</svg>
+									"New" button when you're ready to plan another trip.
 								</li>
 								<li>
-									Don't worry about losing your work - your current trip is
-									automatically saved
+									Your current trip is automatically saved, so you won't lose your
+									work!
+								</li>
+								<li>
+									Want to share your trip? Click
+									<svg
+										data-v-7a9b0acf=""
+										xmlns="http://www.w3.org/2000/svg"
+										class="text-blue-600 h-4 w-4 inline mt-[-5px]"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+									>
+										<path
+											data-v-7a9b0acf=""
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+										></path>
+									</svg>
+									"Share" to send it to friends or family.
 								</li>
 							</ol>
 						</div>
@@ -790,7 +893,6 @@ let debounceTimer = null;
 
 // const showMobileMenu = ref(false);
 const showShareModal = ref(false);
-// const copySuccess = ref(false);
 
 const showConfirmDeleteModal = ref(false);
 const routeToDeleteId = ref(null);

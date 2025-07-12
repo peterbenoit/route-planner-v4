@@ -215,9 +215,9 @@ const drawerState = ref('closed'); // 'closed' | 'peek'
 const drawerStyle = computed(() => {
 	switch (drawerState.value) {
 		case 'peek':
-			return { transform: 'translateY(60%)' };
+			return { transform: 'translateY(50%)' };
 		default:
-			return { transform: 'translateY(87%)' };
+			return { transform: 'translateY(82%)' };
 	}
 });
 

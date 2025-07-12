@@ -23,7 +23,7 @@
 			<slot />
 			<!-- Action Buttons -->
 			<div class="flex justify-around items-center text-center">
-				<div v-if="stops.length > 0" class="flex flex-col items-center space-y-1">
+				<div class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-google-maps')"
 						:disabled="stops.length <= 1"
@@ -62,11 +62,12 @@
 				</div>
 
 				<!-- Sort Button -->
-				<div v-if="stops.length > 0" class="flex flex-col items-center space-y-1">
+				<div class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('handle-sort-stops')"
+						:disabled="stops.length <= 1"
 						title="Sort stops by distance"
-						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
+						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -85,11 +86,12 @@
 				</div>
 
 				<!-- Save Button -->
-				<div v-if="stops.length >= 2" class="flex flex-col items-center space-y-1">
+				<div class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-save-modal')"
+						:disabled="stops.length < 2"
 						title="Save a route"
-						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
+						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -110,11 +112,12 @@
 				</div>
 
 				<!-- Load Button -->
-				<div v-if="savedRoutes.length > 0" class="flex flex-col items-center space-y-1">
+				<div class="flex flex-col items-center space-y-1">
 					<button
 						title="Load a saved route"
 						@click="handleButtonClick('open-load-modal')"
-						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
+						:disabled="savedRoutes.length === 0"
+						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -135,11 +138,12 @@
 				</div>
 
 				<!-- Share Button -->
-				<div v-if="stops.length >= 2" class="flex flex-col items-center space-y-1">
+				<div class="flex flex-col items-center space-y-1">
 					<button
 						@click="handleButtonClick('open-share-modal')"
+						:disabled="stops.length < 2"
 						title="Share a route"
-						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
+						class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"

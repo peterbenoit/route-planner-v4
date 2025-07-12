@@ -28,7 +28,7 @@
 						@click="handleButtonClick('open-google-maps')"
 						:disabled="stops.length <= 1"
 						title="Open in Google Maps"
-						class="bg-white border border-blue-500 text-blue-600 w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-50 transition-colors disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300"
+						class="bg-white border border-blue-500 text-blue-600 w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-50 transition-colors disabled:cursor-not-allowed disabled:border-0 disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300 disabled:grayscale"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -168,7 +168,7 @@
 					<button
 						@click="handleButtonClick('open-clear-modal')"
 						title="Create a new route"
-						class="bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors"
+						class="bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-green-700 transition-colors"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -212,16 +212,37 @@ defineProps([
 	'showShareModal',
 	'isModalOpen',
 ]);
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 
 const drawerState = ref('closed'); // 'closed' | 'peek'
+
+const uaOffsets = {
+	iPhone: { peek: '254px', closed: '170px' },
+	Android: { peek: '250px', closed: '170px' },
+	iPad: { peek: '220px', closed: '140px' },
+	Macintosh: { peek: '258px', closed: '180px' },
+	Windows: { peek: '300px', closed: '200px' },
+	default: { peek: '260px', closed: '180px' },
+};
+
+const getDeviceKey = () => {
+	const ua = navigator.userAgent;
+	if (/iPhone/i.test(ua)) return 'iPhone';
+	if (/Android/i.test(ua)) return 'Android';
+	if (/iPad/i.test(ua)) return 'iPad';
+	if (/Macintosh/i.test(ua)) return 'Macintosh';
+	if (/Windows/i.test(ua)) return 'Windows';
+	return 'default';
+};
+
+const drawerHeights = uaOffsets[getDeviceKey()];
 
 const drawerStyle = computed(() => {
 	switch (drawerState.value) {
 		case 'peek':
-			return { transform: 'translateY(82%)' };
+			return { transform: `translateY(${drawerHeights.peek})` };
 		default:
-			return { transform: 'translateY(60%)' };
+			return { transform: `translateY(${drawerHeights.closed})` };
 	}
 });
 
@@ -269,6 +290,16 @@ const onDragEnd = () => {
 	// else drawerState.value = 'open';
 	// dragging = false;
 };
+
+const setVHUnit = () => {
+	const vh = window.innerHeight * 0.01;
+	document.documentElement.style.setProperty('--vh', `${vh}px`);
+};
+
+onMounted(() => {
+	setVHUnit();
+	window.addEventListener('resize', setVHUnit);
+});
 </script>
 
 <style scoped>
@@ -277,12 +308,12 @@ const onDragEnd = () => {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	height: 35%;
+	height: 300px;
 	background: white;
 	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
 	border-top-left-radius: 12px;
 	border-top-right-radius: 12px;
-	transform: translateY(70%);
+	transform: translateY(calc(var(--vh) * 65));
 	transition: transform 0.3s ease;
 	z-index: 999;
 }

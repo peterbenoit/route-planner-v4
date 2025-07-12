@@ -126,35 +126,42 @@
 					</div>
 					<div class="space-y-4">
 						<div>
-							<h3 class="font-medium text-gray-700 mb-2">What is this app?</h3>
+							<h3 class="font-medium text-gray-700 mb-2">What is Route Guide?</h3>
 							<p class="text-gray-600">
-								This is a simple route planning tool that helps you map out multiple
-								destinations. Add locations, drag to reorder them, and visualize
-								your route on the map.
+								Route Guide helps you plan trips with multiple stops - like visiting
+								several friends, running errands around town, or planning a vacation
+								with many destinations. Instead of figuring out directions between
+								each place yourself, this tool maps everything out for you and shows
+								the best order to visit them all.
 							</p>
 						</div>
 						<div>
-							<h3 class="font-medium text-gray-700 mb-2">How to use it:</h3>
+							<h3 class="font-medium text-gray-700 mb-2">How to get started:</h3>
 							<ol class="list-decimal ml-5 text-gray-600 space-y-2">
-								<li>Search for a location using the search bar at the top</li>
-								<li>Click on a search result to add it to your route</li>
-								<li>Add multiple stops to create your complete route</li>
+								<li>Type a place you want to visit in the search box at the top</li>
+								<li>Click on the place when it appears in the list below</li>
+								<li>Add more places the same way to build your complete trip</li>
 								<li>
-									Hover over waypoints to reveal the drag handle, then drag to
-									reorder them
+									To change the order, hover over any stop and drag it up or down
+									using the grip handle that appears
 								</li>
 								<li>
-									Click the "Sort Route" button to automatically optimize the
-									order by proximity
-								</li>
-								<li>Use "Open in Google Maps" to view turn-by-turn directions</li>
-								<li>Save your routes with custom names for easy access later</li>
-								<li>
-									Click "Start new Route" to remove all waypoints and start over
+									Click "Sort Route" to let the app arrange your stops in the most
+									efficient order
 								</li>
 								<li>
-									Your current route is automatically saved and will persist
-									between visits
+									Click "Open in Google Maps" to get turn-by-turn driving
+									directions
+								</li>
+								<li>
+									Give your trip a name and save it so you can use it again later
+								</li>
+								<li>
+									Click "Start New Route" when you want to plan a different trip
+								</li>
+								<li>
+									Don't worry about losing your work - your current trip is
+									automatically saved
 								</li>
 							</ol>
 						</div>

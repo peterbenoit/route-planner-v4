@@ -15,7 +15,7 @@
 						ref="searchInput"
 						type="text"
 						name="search"
-						placeholder="Search Route Locations"
+						placeholder="Search for Trip Locations"
 						:class="`w-full py-3 pl-11 pr-9 text-base outline-none text-black border-0 shadow-md
 						${predictions.length ? 'rounded-t-lg rounded-b-none' : 'rounded-lg'}
 						bg-opacity-85 bg-white hover:bg-opacity-100 focus:bg-opacity-100 active:bg-opacity-100

@@ -103,7 +103,7 @@
 			<div v-if="!stops.length" class="p-3 pt-0">
 				<div class="bg-white pt-6 p-3">
 					<div class="flex items-center justify-between mb-3">
-						<h2 class="text-xl font-bold text-gray-800">Route Guide</h2>
+						<h2 class="text-xl font-bold text-gray-800">Route Hub</h2>
 						<div class="relative text-gray-500">
 							<button
 								@click="drawerRef?.toggle()"
@@ -126,21 +126,20 @@
 					</div>
 					<div class="space-y-4">
 						<div>
-							<h3 class="font-medium text-gray-700 mb-2">What is Route Guide?</h3>
+							<h3 class="font-medium text-gray-700 mb-2">What is Route Hub?</h3>
 							<p class="text-gray-600">
-								Route Guide is a simple tool to help you plan trips with multiple
+								Route Hub is a simple tool to help you plan trips with multiple
 								stops. Whether you're organizing a vacation, a road trip, or just
 								running errands, it makes figuring out the best route easy and
-								stress-free. Instead of manually planning each stop, Route Guide
-								maps everything out for you and suggests the best order to visit
-								them.
+								stress-free. Instead of manually planning each stop, Route Hub maps
+								everything out for you and suggests the best order to visit them.
 							</p>
 						</div>
 						<div>
-							<h3 class="font-medium text-gray-700 mb-2">Why use Route Guide?</h3>
+							<h3 class="font-medium text-gray-700 mb-2">Why use Route Hub?</h3>
 							<p class="text-gray-600">
 								Planning trips can be overwhelming, especially when you have many
-								places to visit. Route Guide takes the guesswork out of planning by
+								places to visit. Route Hub takes the guesswork out of planning by
 								optimizing your route, saving you time and effort. You can also save
 								your trips to revisit them later or share them with friends and
 								family.
@@ -1292,7 +1291,7 @@ const copyPostText = async () => {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
 		await copyToClipboard(
-			`I just built a custom trip route with RouteGuide — a simple tool for planning multi-stop journeys across the US. \n\nAdd waypoints, reorder them, and get an optimized route in seconds.\n\nCheck out my route: ${shortUrl} 🚐`
+			`I just built a custom trip route with routehub — a simple tool for planning multi-stop journeys across the US. \n\nAdd waypoints, reorder them, and get an optimized route in seconds.\n\nCheck out my route: ${shortUrl} 🚐`
 		);
 		// copySuccess.value = true;
 		// setTimeout(() => {
@@ -1383,7 +1382,7 @@ const shareViaLinkedIn = async () => {
 // 		const routeName = currentRouteName.value || 'My Route';
 // 		const stopCount = stops.value.length;
 // 		const text = encodeURIComponent(
-// 			`Plan your next adventure with this custom ${stopCount}-stop route: "${routeName}" via RouteGuide 🚐🗺️`
+// 			`Plan your next adventure with this custom ${stopCount}-stop route: "${routeName}" via routehub 🚐🗺️`
 // 		);
 
 // 		const longUrl = generateShareableUrl();
@@ -1410,7 +1409,7 @@ const shareViaTwitter = async () => {
 			.join(' → ');
 
 		// Truncate if too long
-		const baseText = `Planned a ${stopCount}-stop trip on RouteGuide: "${routeName}".`;
+		const baseText = `Planned a ${stopCount}-stop trip on routehub: "${routeName}".`;
 		const routeText = stopsList.length > 120 ? stopsList.slice(0, 117) + '…' : stopsList;
 
 		const tweet = `${baseText}\n\nStops: ${routeText}\n\n${shortUrl}`;

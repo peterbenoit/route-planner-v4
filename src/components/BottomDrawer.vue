@@ -204,7 +204,7 @@ const emit = defineEmits([
 	'open-google-maps',
 	'handle-sort-stops',
 ]);
-defineProps([
+const props = defineProps([
 	'stops',
 	'savedRoutes',
 	'showSaveModal',
@@ -212,7 +212,7 @@ defineProps([
 	'showShareModal',
 	'isModalOpen',
 ]);
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 
 const drawerState = ref('closed'); // 'closed' | 'peek'
 
@@ -258,6 +258,25 @@ const handleButtonClick = emitEventName => {
 	close();
 	emit(emitEventName);
 };
+
+// Watch for changes in stops to determine drawer state
+watch(
+	() => props.stops,
+	(newStops, oldStops) => {
+		console.log('Stops changed:', {
+			newLength: newStops?.length || 0,
+			oldLength: oldStops?.length || 0,
+			currentDrawerState: drawerState.value,
+		});
+
+		if (!newStops || newStops.length === 0) {
+			drawerState.value = 'peek';
+		} else {
+			drawerState.value = 'closed';
+		}
+	},
+	{ immediate: true, deep: true }
+);
 
 defineExpose({ toggle, open, close });
 

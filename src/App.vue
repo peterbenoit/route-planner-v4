@@ -1053,13 +1053,33 @@ const openGoogleMapsLatLng = () => {
 	window.open(url, '_blank');
 };
 
-// Main: open Google Maps with place names
+// Main: open Google Maps with full descriptions (most accurate)
 const openGoogleMaps = () => {
+	if (stops.value.length === 0) return;
+
+	// console.log('Stops with descriptions:', stops.value.map(stop => ({
+	// 	name: stop.name,
+	// 	description: stop.description || 'NO_DESCRIPTION'
+	// })));
+
+	// Use full description when available, fallback to name
+	const waypoints = stops.value
+		.map(stop => encodeURIComponent(stop.description || stop.name))
+		.join('/');
+
+	const url = `https://www.google.com/maps/dir/${waypoints}`;
+	// console.log('Google Maps URL:', url);
+	window.open(url, '_blank');
+};
+
+// Test: open Google Maps with place names only
+const openGoogleMapsNames = () => {
 	if (stops.value.length === 0) return;
 
 	const waypoints = stops.value.map(stop => encodeURIComponent(stop.name)).join('/');
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
+	// console.log('Names only URL:', url);
 	window.open(url, '_blank');
 };
 
@@ -1151,12 +1171,20 @@ const selectPlace = async placeId => {
 		const data = await response.json();
 		if (data.result) {
 			const place = data.result;
+			// Find the original prediction to get the full description
+			const originalPrediction = predictions.value.find(p => p.place_id === placeId);
+
 			stops.value.push({
 				name:
 					place.name !== undefined && place.name !== ''
 						? place.name
 						: place.formatted_address,
 				location: place.geometry.location,
+				placeId: placeId,
+				// Store the full description for Google Maps
+				description: originalPrediction
+					? originalPrediction.description
+					: place.formatted_address,
 			});
 			searchQuery.value = '';
 			predictions.value = [];

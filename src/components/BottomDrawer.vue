@@ -263,11 +263,11 @@ const handleButtonClick = emitEventName => {
 watch(
 	() => props.stops,
 	(newStops, oldStops) => {
-		console.log('Stops changed:', {
-			newLength: newStops?.length || 0,
-			oldLength: oldStops?.length || 0,
-			currentDrawerState: drawerState.value,
-		});
+		// console.log('Stops changed:', {
+		// 	newLength: newStops?.length || 0,
+		// 	oldLength: oldStops?.length || 0,
+		// 	currentDrawerState: drawerState.value,
+		// });
 
 		if (!newStops || newStops.length === 0) {
 			drawerState.value = 'peek';

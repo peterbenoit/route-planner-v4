@@ -1397,11 +1397,16 @@ const shareViaGmail = async () => {
 		`I've created a route with the following stops:\n\n${routeStopsText}\n\n-----\nOpen the route:\n${shortUrl}`
 	);
 
-	const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;
+	const appUrl = `googlegmail:///co?subject=${subject}&body=${body}`;
+	const webUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;
+
 	if (isMobileDevice()) {
-		window.location.href = gmailUrl;
+		window.location.href = appUrl;
+		setTimeout(() => {
+			window.location.href = webUrl;
+		}, 500);
 	} else {
-		window.open(gmailUrl, '_blank');
+		window.open(webUrl, '_blank');
 	}
 };
 
@@ -1409,14 +1414,18 @@ const shareViaFacebook = async () => {
 	try {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
+		const encodedUrl = encodeURIComponent(shortUrl);
 
-		const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-			shortUrl
-		)}`;
+		const appUrl = `fb://sharer?link=${encodedUrl}`;
+		const webUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+
 		if (isMobileDevice()) {
-			window.location.href = facebookUrl;
+			window.location.href = appUrl;
+			setTimeout(() => {
+				window.location.href = webUrl;
+			}, 500);
 		} else {
-			window.open(facebookUrl, '_blank');
+			window.open(webUrl, '_blank');
 		}
 	} catch (error) {
 		console.error('Failed to share via Facebook:', error);
@@ -1427,35 +1436,25 @@ const shareViaLinkedIn = async () => {
 	try {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
+		const encodedUrl = encodeURIComponent(shortUrl);
 
-		const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-			shortUrl
+		const appUrl = `linkedin://shareArticle?mini=true&url=${encodedUrl}&title=${encodeURIComponent(
+			currentRouteName.value || 'My Route'
 		)}`;
+		const webUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+
 		if (isMobileDevice()) {
-			window.location.href = linkedInUrl;
+			window.location.href = appUrl;
+			setTimeout(() => {
+				window.location.href = webUrl;
+			}, 500);
 		} else {
-			window.open(linkedInUrl, '_blank');
+			window.open(webUrl, '_blank');
 		}
 	} catch (error) {
 		console.error('Failed to share via LinkedIn:', error);
 	}
 };
-// 	try {
-// 		const routeName = currentRouteName.value || 'My Route';
-// 		const stopCount = stops.value.length;
-// 		const text = encodeURIComponent(
-// 			`Plan your next adventure with this custom ${stopCount}-stop route: "${routeName}" via routehub 🚐🗺️`
-// 		);
-
-// 		const longUrl = generateShareableUrl();
-// 		const shortUrl = await getShortUrl(longUrl);
-
-// 		const twitterUrl = `https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(shortUrl)}`;
-// 		window.open(twitterUrl, '_blank');
-// 	} catch (error) {
-// 		console.error('Failed to share via Twitter:', error);
-// 	}
-// };
 
 const shareViaTwitter = async () => {
 	try {
@@ -1475,13 +1474,18 @@ const shareViaTwitter = async () => {
 		const routeText = stopsList.length > 120 ? stopsList.slice(0, 117) + '…' : stopsList;
 
 		const tweet = `${baseText}\n\nStops: ${routeText}\n\n${shortUrl}`;
-		const tweetEncoded = encodeURIComponent(tweet);
+		const encodedTweet = encodeURIComponent(tweet);
 
-		const twitterUrl = `https://twitter.com/intent/tweet?text=${tweetEncoded}`;
+		const appUrl = `twitter://post?message=${encodedTweet}`;
+		const webUrl = `https://twitter.com/intent/tweet?text=${encodedTweet}`;
+
 		if (isMobileDevice()) {
-			window.location.href = twitterUrl;
+			window.location.href = appUrl;
+			setTimeout(() => {
+				window.location.href = webUrl;
+			}, 500);
 		} else {
-			window.open(twitterUrl, '_blank');
+			window.open(webUrl, '_blank');
 		}
 	} catch (error) {
 		console.error('Failed to share via Twitter', error);

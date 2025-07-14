@@ -1398,7 +1398,11 @@ const shareViaGmail = async () => {
 	);
 
 	const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;
-	window.open(gmailUrl, '_blank');
+	if (isMobileDevice()) {
+		window.location.href = gmailUrl;
+	} else {
+		window.open(gmailUrl, '_blank');
+	}
 };
 
 const shareViaFacebook = async () => {
@@ -1406,8 +1410,14 @@ const shareViaFacebook = async () => {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
 
-		const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shortUrl)}`;
-		window.open(facebookUrl, '_blank');
+		const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+			shortUrl
+		)}`;
+		if (isMobileDevice()) {
+			window.location.href = facebookUrl;
+		} else {
+			window.open(facebookUrl, '_blank');
+		}
 	} catch (error) {
 		console.error('Failed to share via Facebook:', error);
 	}
@@ -1418,8 +1428,14 @@ const shareViaLinkedIn = async () => {
 		const longUrl = generateShareableUrl();
 		const shortUrl = await getShortUrl(longUrl);
 
-		const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shortUrl)}`;
-		window.open(linkedInUrl, '_blank');
+		const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+			shortUrl
+		)}`;
+		if (isMobileDevice()) {
+			window.location.href = linkedInUrl;
+		} else {
+			window.open(linkedInUrl, '_blank');
+		}
 	} catch (error) {
 		console.error('Failed to share via LinkedIn:', error);
 	}
@@ -1462,7 +1478,11 @@ const shareViaTwitter = async () => {
 		const tweetEncoded = encodeURIComponent(tweet);
 
 		const twitterUrl = `https://twitter.com/intent/tweet?text=${tweetEncoded}`;
-		window.open(twitterUrl, '_blank');
+		if (isMobileDevice()) {
+			window.location.href = twitterUrl;
+		} else {
+			window.open(twitterUrl, '_blank');
+		}
 	} catch (error) {
 		console.error('Failed to share via Twitter', error);
 	}

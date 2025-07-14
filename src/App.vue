@@ -1041,6 +1041,12 @@ const confirmClearAll = () => {
 	localStorage.removeItem('currentRoute');
 };
 
+const isMobileDevice = () => {
+	return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+		navigator.userAgent
+	);
+};
+
 // Backup: open Google Maps with lat/lon coordinates
 const openGoogleMapsLatLng = () => {
 	if (stops.value.length === 0) return;
@@ -1050,7 +1056,11 @@ const openGoogleMapsLatLng = () => {
 		.join('/');
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
-	window.open(url, '_blank');
+	if (isMobileDevice()) {
+		window.location.href = url;
+	} else {
+		window.open(url, '_blank');
+	}
 };
 
 // Main: open Google Maps with full descriptions (most accurate)
@@ -1069,7 +1079,11 @@ const openGoogleMaps = () => {
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
 	// console.log('Google Maps URL:', url);
-	window.open(url, '_blank');
+	if (isMobileDevice()) {
+		window.location.href = url;
+	} else {
+		window.open(url, '_blank');
+	}
 };
 
 // Test: open Google Maps with place names only
@@ -1080,7 +1094,11 @@ const openGoogleMapsNames = () => {
 
 	const url = `https://www.google.com/maps/dir/${waypoints}`;
 	// console.log('Names only URL:', url);
-	window.open(url, '_blank');
+	if (isMobileDevice()) {
+		window.location.href = url;
+	} else {
+		window.open(url, '_blank');
+	}
 };
 
 const updateMapMarkers = newStops => {

@@ -29,6 +29,7 @@
 						:disabled="stops.length <= 1"
 						title="Open in Google Maps"
 						class="bg-white border border-blue-500 text-blue-600 w-14 h-14 rounded-full flex items-center justify-center shadow-md hover:bg-blue-50 transition-colors disabled:cursor-not-allowed disabled:border-0 disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-300 disabled:grayscale"
+						@touchstart.passive="() => {}"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"

@@ -591,6 +591,7 @@
 					</button>
 
 					<button
+						v-if="!isMobileDevice()"
 						@click="copyRouteLink"
 						class="flex items-center gap-3 p-3 border border-gray-200 rounded-md hover:bg-gray-50 transition-colors"
 					>
@@ -708,6 +709,7 @@
 					<div>
 						<div class="flex items-center gap-2 relative">
 							<button
+								v-if="!isMobileDevice()"
 								@click="copyPostText"
 								class="px-3 py-1 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition-colors"
 							>

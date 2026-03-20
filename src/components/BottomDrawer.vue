@@ -191,6 +191,10 @@
 					<span class="text-xs font-medium text-gray-600">New</span>
 				</div>
 			</div>
+			<p class="text-xs text-center text-gray-400 mt-3 px-2">
+				Always verify your route and stop locations before navigating. Route Hub may suggest
+				an incorrect or inefficient order — use your own judgment.
+			</p>
 		</div>
 	</div>
 </template>

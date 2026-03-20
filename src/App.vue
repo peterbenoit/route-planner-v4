@@ -785,6 +785,16 @@
 						Note: Sharing via social media will open a new window/tab. Ensure pop-ups
 						are allowed.
 					</p>
+					<p class="text-xs text-gray-400 mt-2">
+						To generate a short link, your stop names and coordinates are sent to a
+						third-party URL shortener (<a
+							href="https://smawl.vercel.app"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="underline hover:text-gray-300"
+							>smawl.vercel.app</a
+						>). No other personal data is transmitted.
+					</p>
 				</div>
 			</div>
 		</div>

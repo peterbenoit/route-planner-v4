@@ -1,5 +1,15 @@
 export default async function handler(req, res) {
+	if (req.method !== 'GET') {
+		res.setHeader('Allow', 'GET');
+		return res.status(405).json({ error: 'Method not allowed' });
+	}
+
 	const { placeId } = req.query;
+
+	if (!placeId || typeof placeId !== 'string' || !/^[A-Za-z0-9_-]+$/.test(placeId)) {
+		return res.status(400).json({ error: 'Missing or invalid "placeId" parameter' });
+	}
+
 	const apiKey = process.env.GOOGLE_MAPS_API_KEY;
 	const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&key=${apiKey}`;
 

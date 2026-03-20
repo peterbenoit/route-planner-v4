@@ -1,5 +1,15 @@
 export default async function handler(req, res) {
+	if (req.method !== 'GET') {
+		res.setHeader('Allow', 'GET');
+		return res.status(405).json({ error: 'Method not allowed' });
+	}
+
 	const { search } = req.query;
+
+	if (!search || typeof search !== 'string' || search.trim().length === 0) {
+		return res.status(400).json({ error: 'Missing or invalid "search" parameter' });
+	}
+
 	const apiKey = process.env.GOOGLE_MAPS_API_KEY;
 	const url = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(
 		search

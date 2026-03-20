@@ -40,8 +40,36 @@
 						</svg>
 					</div>
 					<!-- Clear button -->
+					<!-- Spinner -->
 					<div
-						v-if="searchQuery.length > 0"
+						v-if="isLoadingPredictions"
+						class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
+					>
+						<svg
+							class="animate-spin h-4 w-4 text-gray-400"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							aria-hidden="true"
+						>
+							<circle
+								class="opacity-25"
+								cx="12"
+								cy="12"
+								r="10"
+								stroke="currentColor"
+								stroke-width="4"
+							></circle>
+							<path
+								class="opacity-75"
+								fill="currentColor"
+								d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+							></path>
+						</svg>
+					</div>
+					<!-- Clear button -->
+					<div
+						v-if="searchQuery.length > 0 && !isLoadingPredictions"
 						class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
 						@click="
 							searchQuery = '';
@@ -885,6 +913,7 @@ const isModalOpen = computed(
 const stops = ref([]);
 const searchQuery = ref('');
 const predictions = ref([]);
+const isLoadingPredictions = ref(false);
 const currentRouteName = ref('');
 const showSaveModal = ref(false);
 const showLoadModal = ref(false);
@@ -1172,6 +1201,7 @@ const getAutocompletePredictions = () => {
 	}
 	// -- START: DO NOT CHANGE THIS
 	debounceTimer = setTimeout(async () => {
+		isLoadingPredictions.value = true;
 		try {
 			const response = await fetch(`/api/autocomplete?search=${searchQuery.value}`);
 			const data = await response.json();
@@ -1180,6 +1210,8 @@ const getAutocompletePredictions = () => {
 			}
 		} catch (error) {
 			console.error('Error fetching autocomplete predictions:', error);
+		} finally {
+			isLoadingPredictions.value = false;
 		}
 	}, 300);
 	// -- STOP: DO NOT CHANGE THIS
@@ -1504,6 +1536,25 @@ const loadRouteFromUrl = () => {
 			const routeData = JSON.parse(atob(routeParam));
 
 			if (routeData.stops && Array.isArray(routeData.stops)) {
+				const isValidStop = stop =>
+					stop !== null &&
+					typeof stop === 'object' &&
+					typeof stop.name === 'string' &&
+					stop.name.trim().length > 0 &&
+					typeof stop.lat === 'number' &&
+					typeof stop.lng === 'number' &&
+					isFinite(stop.lat) &&
+					isFinite(stop.lng) &&
+					stop.lat >= -90 &&
+					stop.lat <= 90 &&
+					stop.lng >= -180 &&
+					stop.lng <= 180;
+
+				if (!routeData.stops.every(isValidStop)) {
+					console.error('Shared route contains invalid stop data');
+					return;
+				}
+
 				// Convert the simplified stops back to the full format
 				stops.value = routeData.stops.map(stop => ({
 					name: stop.name,
@@ -1513,7 +1564,7 @@ const loadRouteFromUrl = () => {
 					},
 				}));
 
-				if (routeData.name) {
+				if (routeData.name && typeof routeData.name === 'string') {
 					currentRouteName.value = routeData.name;
 				}
 

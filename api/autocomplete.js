@@ -1,7 +1,18 @@
+const ALLOWED_ORIGINS = (
+	process.env.ALLOWED_ORIGIN || 'https://www.route-hub.com,https://routehub.vercel.app'
+)
+	.split(',')
+	.map(o => o.trim());
+
 export default async function handler(req, res) {
 	if (req.method !== 'GET') {
 		res.setHeader('Allow', 'GET');
 		return res.status(405).json({ error: 'Method not allowed' });
+	}
+
+	const origin = req.headers['origin'] || req.headers['referer'] || '';
+	if (!ALLOWED_ORIGINS.some(o => origin.startsWith(o))) {
+		return res.status(403).json({ error: 'Forbidden' });
 	}
 
 	const { search } = req.query;

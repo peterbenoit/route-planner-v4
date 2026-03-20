@@ -8,3 +8,5 @@ package-lock.json
 .vercel
 scripts
 docs
+a*.md
+.env.example
